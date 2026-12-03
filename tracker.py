@@ -35,6 +35,7 @@ def main():
         headers=HEADERS
     )
     print("Status Code:", raw_res.status_code)
+    print("Raw Response:", raw_res.text)
     live_res = raw_res.json()
 
     live_fixtures = live_res.get("response", [])
