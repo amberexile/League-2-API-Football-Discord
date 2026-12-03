@@ -1,3 +1,5 @@
+# Application Settings
+# Application Settings
 app_name: League 2 Tracker
 on:
 schedule:
