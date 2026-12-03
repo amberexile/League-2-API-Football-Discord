@@ -2,10 +2,8 @@ import os
 import json
 import requests
 
-API_KEY = os.environ["API_FOOTBALL_KEY"]
-WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
-LEAGUE_ID = 42       # EFL League Two
-SEASON = 2026        # Update to current start year of the season (e.g., 2026 for 2026/27)
+API_KEY = os.environ["API_FOOTBALL_KEY"].strip()
+WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport County"
 STATE_FILE = "state.json"
 
@@ -30,8 +28,7 @@ def main():
     state = load_state()
     alerts = []
 
-    # 1. Fetch Live League Two Fixtures (1 API Call)
-   raw_res = requests.get(
+    raw_res = requests.get(
         "https://api-sports.io",
         headers=HEADERS
     )
@@ -40,13 +37,10 @@ def main():
     live_res = raw_res.json()
 
     live_fixtures = live_res.get("response", [])
-    
-    # Stop early if no League Two games are currently live (saves your daily API limit)
     if not live_fixtures:
         print("No live League Two matches right now.")
         return
 
-    # 2. Check for Goal Alerts across all live matches
     for match in live_fixtures:
         fix_id = str(match["fixture"]["id"])
         home = match["teams"]["home"]["name"]
@@ -59,13 +53,11 @@ def main():
         prev_score = state["scores"].get(fix_id)
         if prev_score and prev_score != current_score:
             alerts.append(f"⚽ **GOAL!** ({elapsed}') **{home} {h_goals} - {a_goals} {away}**")
-        
+
         state["scores"][fix_id] = current_score
 
-    # 3. Fetch Standings to check Newport County's Live Position (1 API Call)
-    # Note: Verify if your API plan updates standings live; if not, calculate live points from base table + live_fixtures
     standings_res = requests.get(
-        f"https://api-sports.io/standings?league={LEAGUE_ID}&={SEASON}",
+        "https://api-sports.io",
         headers=HEADERS
     ).json()
 
@@ -87,7 +79,6 @@ def main():
     except (IndexError, KeyError):
         pass
 
-    # 4. Post to Discord & Save State
     if alerts:
         send_discord("\n".join(alerts))
     save_state(state)
