@@ -32,7 +32,7 @@ def main():
 
     # 1. Fetch Live League Two Fixtures (1 API Call)
     live_res = requests.get(
-        f"https://api-sports.io{LEAGUE_ID}&live=all",
+        f"https://api-sports.io/fixtures?league={LEAGUE_ID}&live=all",
         headers=HEADERS
     ).json()
 
@@ -62,7 +62,7 @@ def main():
     # 3. Fetch Standings to check Newport County's Live Position (1 API Call)
     # Note: Verify if your API plan updates standings live; if not, calculate live points from base table + live_fixtures
     standings_res = requests.get(
-        f"https://api-sports.io{LEAGUE_ID}&season={SEASON}",
+        f"https://api-sports.io/standings?league={LEAGUE_ID}&={SEASON}",
         headers=HEADERS
     ).json()
 
