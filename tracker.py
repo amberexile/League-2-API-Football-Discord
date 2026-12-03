@@ -83,6 +83,8 @@ def main():
 
     if alerts:
         send_discord("\n".join(alerts))
+    else:
+        send_discord("⏱️ **NO CHANGES**")
     save_state(state)
 
 if __name__ == "__main__":
