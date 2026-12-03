@@ -6,10 +6,11 @@ API_KEY = os.environ["API_FOOTBALL_KEY"].strip()
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport County"
 STATE_FILE = "state.json"
+BASE_URL = "https://" + "api-football-v1.p.rapidapi.com/v3"
 
 HEADERS = {
     "x-rapidapi-key": API_KEY,
-    "x-rapidapi-host": "://rapidapi.com"
+    "x-rapidapi-host": "api-football-v1.p.rapidapi.com"
 }
 
 def load_state():
@@ -30,7 +31,7 @@ def main():
     alerts = []
 
     raw_res = requests.get(
-        "https://://rapidapi.com/v3/fixtures?league=42&live=all",
+        f"{BASE_URL}/fixtures?league=42&live=all",
         headers=HEADERS
     )
     print("Status Code:", raw_res.status_code)
@@ -57,7 +58,7 @@ def main():
         state["scores"][fix_id] = current_score
 
     standings_res = requests.get(
-        "https://://rapidapi.com/v3/standings?league=42&season=2026",
+        f"{BASE_URL}/standings?league=42&season=2026",
         headers=HEADERS
     ).json()
 
