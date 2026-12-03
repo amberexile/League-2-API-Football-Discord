@@ -1,5 +1,4 @@
-Yaml
-name: League 2 Tracker
+app_name: League 2 Tracker
 on:
 schedule:
 - cron: '*/5 15-17 * * 6'
