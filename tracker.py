@@ -4,13 +4,12 @@ import requests
 
 API_KEY = os.environ["API_FOOTBALL_KEY"].strip()
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
-TARGET_TEAM = "Tottenham Hotspur"
+TARGET_TEAM = "Fulham"
 STATE_FILE = "state.json"
-BASE_URL = "https://" + "api-football-v1.p.rapidapi.com/v3"
+BASE_URL = "https://" + "v3.football.api-sports.io"
 
 HEADERS = {
-    "x-rapidapi-key": API_KEY,
-    "x-rapidapi-host": "api-football-v1.p.rapidapi.com"
+    "x-apisports-key": API_KEY
 }
 
 def load_state():
@@ -35,13 +34,11 @@ def main():
         headers=HEADERS
     )
     print("Status Code:", raw_res.status_code)
-    print("Raw Response:", raw_res.text)
     live_res = raw_res.json()
 
     live_fixtures = live_res.get("response", [])
     if not live_fixtures:
-        send_discord("No live League Two matches right now.")
-        send_discord("✅ Test: Newport County tracker is live!")
+        print("No live matches right now.")
         return
 
     for match in live_fixtures:
