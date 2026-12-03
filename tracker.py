@@ -31,10 +31,13 @@ def main():
     alerts = []
 
     # 1. Fetch Live League Two Fixtures (1 API Call)
-    live_res = requests.get(
-        f"https://api-sports.io/fixtures?league={LEAGUE_ID}&live=all",
+   raw_res = requests.get(
+        "https://api-sports.io",
         headers=HEADERS
-    ).json()
+    )
+    print("Status Code:", raw_res.status_code)
+    print("Raw Response:", raw_res.text)
+    live_res = raw_res.json()
 
     live_fixtures = live_res.get("response", [])
     
