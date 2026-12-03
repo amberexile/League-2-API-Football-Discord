@@ -1,9 +1,10 @@
-#Lesgue 2 Live Score Scanner
+# League 2 Live Score Scanner
+
 on:
-schedule:
+  schedule:
     - cron: '*/5 15-17 * * 6'
     - cron: '*/5 19-21 * * 2'
-    workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
   run-tracker:
