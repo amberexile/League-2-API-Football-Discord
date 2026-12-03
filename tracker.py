@@ -4,7 +4,7 @@ import requests
 
 API_KEY = os.environ["API_FOOTBALL_KEY"].strip()
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
-TARGET_TEAM = "Newport County"
+TARGET_TEAM = "Newport"
 STATE_FILE = "state.json"
 BASE_URL = "https://" + "v3.football.api-sports.io"
 
