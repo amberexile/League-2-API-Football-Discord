@@ -8,7 +8,8 @@ TARGET_TEAM = "Newport County"
 STATE_FILE = "state.json"
 
 HEADERS = {
-    "x-apisports-key": API_KEY
+    "x-rapidapi-key": API_KEY,
+    "x-rapidapi-host": "://rapidapi.com"
 }
 
 def load_state():
@@ -29,11 +30,10 @@ def main():
     alerts = []
 
     raw_res = requests.get(
-        "https://api-sports.io",
+        "https://://rapidapi.com/v3/fixtures?league=42&live=all",
         headers=HEADERS
     )
     print("Status Code:", raw_res.status_code)
-    print("Raw Response:", raw_res.text)
     live_res = raw_res.json()
 
     live_fixtures = live_res.get("response", [])
@@ -57,7 +57,7 @@ def main():
         state["scores"][fix_id] = current_score
 
     standings_res = requests.get(
-        "https://api-sports.io",
+        "https://://rapidapi.com/v3/standings?league=42&season=2026",
         headers=HEADERS
     ).json()
 
