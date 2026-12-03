@@ -1,0 +1,37 @@
+yaml
+name: League Two Live Tracker
+
+on:
+  schedule:
+    # Saturdays 15:00 - 17:15 UTC (every 5 mins)
+    - cron: '*/5 15-17 * * 6'
+    # Tuesdays 19:45 - 22:00 UTC (every 5 mins)
+    - cron: '*/5 19-21 * * 2'
+  workflow_dispatch: # Allows you to test it manually with a button click
+
+jobs:
+  run-tracker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run tracker script
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python tracker.py
+
+      - name: Commit updated state.json
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add state.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update live state" && git push)
