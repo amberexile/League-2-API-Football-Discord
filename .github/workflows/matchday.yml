@@ -1,4 +1,4 @@
-#Lesgue 2 Live Scanner
+#Lesgue 2 Live Score Scanner
 on:
 schedule:
     - cron: '*/5 15-17 * * 6'
