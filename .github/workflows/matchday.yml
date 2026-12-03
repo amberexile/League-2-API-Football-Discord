@@ -32,5 +32,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add state.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update live state" && git push)
+          if [ -f state.json ]; then
+            git add state.json
+            git diff --quiet && git diff --staged --quiet || (git commit -m "Update live state" && git push)
+          fi
