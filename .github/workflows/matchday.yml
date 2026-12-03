@@ -1,6 +1,6 @@
 # League 2 Live Score Scanner
 
-on:
+#on:
   #schedule:
   #  - cron: '*/5 15-17 * * 6'
    # - cron: '*/5 19-21 * * 2'
