@@ -39,7 +39,7 @@ def main():
 
     live_fixtures = live_res.get("response", [])
     if not live_fixtures:
-        print("No live League Two matches right now.")
+        send_discord("No live League Two matches right now.")
         send_discord("✅ Test: Newport County tracker is live!")
         return
 
