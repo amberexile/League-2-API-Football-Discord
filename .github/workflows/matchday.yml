@@ -1,5 +1,5 @@
 yaml
-name: League Two Live Tracker
+name: Tracker
 
 on:
   schedule:
