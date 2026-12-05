@@ -51,6 +51,8 @@ def main():
     live_res = raw_res.json()
 
     live_fixtures = live_res.get("response", [])
+    rank, pts = get_bbc_team_rank(TARGET_TEAM)
+    print("BBC Newport Rank:", rank, "Pts:", pts)
     if not live_fixtures:
         print("No live matches right now.")
         return
