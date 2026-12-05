@@ -28,7 +28,7 @@ def send_discord(message):
 def main():
     state = load_state()
     alerts = []
-standings_res = requests.get(
+    standings_res = requests.get(
         f"{BASE_URL}/standings?league={LEAGUE_ID}&season={SEASON}",
         headers=HEADERS
     ).json()
