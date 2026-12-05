@@ -1,6 +1,15 @@
 name: League Two Live Tracker
 
 on:
+workflow_dispatch:
+
+concurrency:
+  group: league2-tracker-lock
+  cancel-in-progress: false
+
+jobs:
+  run-tracker:
+    runs-on: ubuntu-latest
   schedule:
     # Saturdays 15:00 - 17:15 UTC (every 5 mins)
     - cron: '*/5 15-17 * * 6'
