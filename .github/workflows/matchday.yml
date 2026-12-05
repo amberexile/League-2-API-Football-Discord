@@ -1,43 +1,26 @@
-name: League Two Live Tracker
-
+name: Live Match Tracker
 on:
-workflow_dispatch:
+  workflow_dispatch:
 
 concurrency:
   group: league2-tracker-lock
   cancel-in-progress: false
-
-jobs:
-  run-tracker:
-    runs-on: ubuntu-latest
-  schedule:
-    # Saturdays 15:00 - 17:15 UTC (every 5 mins)
-    - cron: '*/5 15-17 * * 6'
-    # Tuesdays 19:45 - 22:00 UTC (every 5 mins)
-    - cron: '*/5 19-21 * * 2'
-    - cron: '*/5 20-21 * * 4'
-  workflow_dispatch: # Allows you to test it manually with a button click
-
 jobs:
   run-tracker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-
       - name: Install dependencies
         run: pip install requests beautifulsoup4
-
       - name: Run tracker script
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python tracker.py
-
       - name: Commit updated state.json
         run: |
           git config --local user.email "action@github.com"
