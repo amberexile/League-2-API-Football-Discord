@@ -33,6 +33,7 @@ def main():
         f"{BASE_URL}/fixtures?league=42&live=all",
         headers=HEADERS
     )
+    print("Requests remaining today:", raw_res.headers.get("x-ratelimit-requests-remaining"))
     print("Status Code:", raw_res.status_code)
     live_res = raw_res.json()
 
