@@ -36,7 +36,7 @@ def get_bbc_team_rank(team_name):
         if len(cols) >= 3 and any(team_name in col for col in cols):
             rank_digits = "".join(ch for ch in cols[0] if ch.isdigit())
             if rank_digits:
-                pts = cols[-1]
+                pts = cols[-2]
                 return int(rank_digits), pts
     return None, None
 
