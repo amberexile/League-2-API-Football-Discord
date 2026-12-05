@@ -1,5 +1,6 @@
 import os
 import json
+from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
@@ -18,8 +19,12 @@ HEADERS = {
 def load_state():
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r") as f:
-            return json.load(f)
-    return {"scores": {}, "newport_rank": None}
+            data = json.load(f)
+            data.setdefault("scores", {})
+            data.setdefault("finished", [])
+            data.setdefault("newport_rank", None)
+            return data
+    return {"scores": {}, "finished": [], "newport_rank": None}
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
@@ -43,33 +48,49 @@ def get_bbc_team_rank(team_name):
 def main():
     state = load_state()
     alerts = []
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     raw_res = requests.get(
-        f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
+        f"{API_BASE}/fixtures?league={LEAGUE_ID}&date={today_str}",
         headers=HEADERS
     )
-    live_res = raw_res.json()
+    fixtures = raw_res.json().get("response", [])
 
-    live_fixtures = live_res.get("response", [])
-    rank, pts = get_bbc_team_rank(TARGET_TEAM)
-    if not live_fixtures:
-        print("No live matches right now.")
-        return
+    live_statuses = {"1H", "HT", "2H", "ET", "BT", "P", "LIVE"}
+    finished_statuses = {"FT", "AET", "PEN"}
 
-    for match in live_fixtures:
+    has_active_or_newly_finished = False
+
+    for match in fixtures:
         fix_id = str(match["fixture"]["id"])
+        status = match["fixture"]["status"]["short"]
+        elapsed = match["fixture"]["status"]["elapsed"]
         home = match["teams"]["home"]["name"]
         away = match["teams"]["away"]["name"]
         h_goals = match["goals"]["home"] or 0
         a_goals = match["goals"]["away"] or 0
-        elapsed = match["fixture"]["status"]["elapsed"]
         current_score = f"{h_goals}-{a_goals}"
 
-        prev_score = state["scores"].get(fix_id)
-        if prev_score and prev_score != current_score:
-            alerts.append(f"⚽ **GOAL!** ({elapsed}') **{home} {h_goals} - {a_goals} {away}**")
+        if status in live_statuses:
+            has_active_or_newly_finished = True
+            prev_score = state["scores"].get(fix_id)
+            if prev_score and prev_score != current_score:
+                alerts.append(f"⚽ **GOAL!** ({elapsed}') **{home} {h_goals} - {a_goals} {away}**")
+            state["scores"][fix_id] = current_score
 
-        state["scores"][fix_id] = current_score
+        elif status in finished_statuses and fix_id not in state["finished"]:
+            has_active_or_newly_finished = True
+            prev_score = state["scores"].get(fix_id)
+            if prev_score and prev_score != current_score:
+                alerts.append(f"⚽ **LATE GOAL!** (90+') **{home} {h_goals} - {a_goals} {away}**")
+            alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**")
+            state["scores"][fix_id] = current_score
+            state["finished"].append(fix_id)
+
+    # Exit quietly if no games are live and no games just finished
+    if not has_active_or_newly_finished:
+        print("No live or newly finished League Two matches right now.")
+        return
 
     rank, pts = get_bbc_team_rank(TARGET_TEAM)
     if rank is not None:
