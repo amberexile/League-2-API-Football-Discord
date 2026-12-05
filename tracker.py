@@ -1,6 +1,5 @@
 import os
 import json
-from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
@@ -20,11 +19,10 @@ def load_state():
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r") as f:
             data = json.load(f)
-            data.setdefault("scores", {})
-            data.setdefault("finished", [])
+            data.setdefault("active_matches", {})
             data.setdefault("newport_rank", None)
             return data
-    return {"scores": {}, "finished": [], "newport_rank": None}
+    return {"active_matches": {}, "newport_rank": None}
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
@@ -48,50 +46,56 @@ def get_bbc_team_rank(team_name):
 def main():
     state = load_state()
     alerts = []
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     raw_res = requests.get(
-        f"{API_BASE}/fixtures?league={LEAGUE_ID}&date={today_str}",
+        f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
         headers=HEADERS
     )
-    fixtures = raw_res.json().get("response", [])
+    live_fixtures = raw_res.json().get("response", [])
+    current_live_ids = set()
 
-    live_statuses = {"1H", "HT", "2H", "ET", "BT", "P", "LIVE"}
-    finished_statuses = {"FT", "AET", "PEN"}
-
-    has_active_or_newly_finished = False
-
-    for match in fixtures:
+    # 1. Process currently live matches
+    for match in live_fixtures:
         fix_id = str(match["fixture"]["id"])
-        status = match["fixture"]["status"]["short"]
-        elapsed = match["fixture"]["status"]["elapsed"]
+        current_live_ids.add(fix_id)
+
         home = match["teams"]["home"]["name"]
         away = match["teams"]["away"]["name"]
         h_goals = match["goals"]["home"] or 0
         a_goals = match["goals"]["away"] or 0
+        elapsed = match["fixture"]["status"]["elapsed"]
         current_score = f"{h_goals}-{a_goals}"
 
-        if status in live_statuses:
-            has_active_or_newly_finished = True
-            prev_score = state["scores"].get(fix_id)
-            if prev_score and prev_score != current_score:
-                alerts.append(f"⚽ **GOAL!** ({elapsed}') **{home} {h_goals} - {a_goals} {away}**")
-            state["scores"][fix_id] = current_score
+        prev_match = state["active_matches"].get(fix_id)
+        if prev_match and prev_match["score"] != current_score:
+            alerts.append(f"⚽ **GOAL!** ({elapsed}') **{home} {h_goals} - {a_goals} {away}**")
 
-        elif status in finished_statuses and fix_id not in state["finished"]:
-            has_active_or_newly_finished = True
-            prev_score = state["scores"].get(fix_id)
-            if prev_score and prev_score != current_score:
-                alerts.append(f"⚽ **LATE GOAL!** (90+') **{home} {h_goals} - {a_goals} {away}**")
-            alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**")
-            state["scores"][fix_id] = current_score
-            state["finished"].append(fix_id)
+        state["active_matches"][fix_id] = {
+            "home": home,
+            "away": away,
+            "h_goals": h_goals,
+            "a_goals": a_goals,
+            "score": current_score
+        }
+
+    # 2. Detect any previously live matches that have now finished (dropped from live=all)
+    finished_ids = []
+    for fix_id, m_info in state["active_matches"].items():
+        if fix_id not in current_live_ids:
+            alerts.append(
+                f"🏁 **FULL TIME:** **{m_info['home']} {m_info['h_goals']} - {m_info['a_goals']} {m_info['away']}**"
+            )
+            finished_ids.append(fix_id)
+
+    for fix_id in finished_ids:
+        del state["active_matches"][fix_id]
 
     # Exit quietly if no games are live and no games just finished
-    if not has_active_or_newly_finished:
+    if not live_fixtures and not finished_ids:
         print("No live or newly finished League Two matches right now.")
         return
 
+    # 3. Check Newport County's live table position on BBC Sport
     rank, pts = get_bbc_team_rank(TARGET_TEAM)
     if rank is not None:
         prev_rank = state.get("newport_rank")
@@ -102,10 +106,12 @@ def main():
             )
         state["newport_rank"] = rank
 
+    # 4. Send Discord alert or NO CHANGES heartbeat
     if alerts:
         send_discord("\n".join(alerts))
     else:
         send_discord("⏱️ **NO CHANGES**")
+
     save_state(state)
 
 if __name__ == "__main__":
