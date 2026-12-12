@@ -51,9 +51,9 @@ def main():
         f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
         headers=HEADERS
     )
-        raw_res = requests.get(
-        f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
-        headers=HEADERS
+    raw_res = requests.get(
+    f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
+    headers=HEADERS
     )
     print("Status:", raw_res.status_code, "Body:", raw_res.text[:300])
     live_fixtures = raw_res.json().get("response", [])
