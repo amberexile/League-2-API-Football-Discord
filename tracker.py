@@ -3,16 +3,14 @@ import json
 import requests
 from bs4 import BeautifulSoup
 
-API_KEY = os.environ["API_FOOTBALL_KEY"].strip()
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport"
-LEAGUE_ID = 42
 STATE_FILE = "state.json"
-API_BASE = "https://" + "v3.football.api-sports.io"
+BBC_SCORES_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/scores-fixtures"
 BBC_TABLE_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/table"
 
 HEADERS = {
-    "x-apisports-key": API_KEY
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
 
 def load_state():
@@ -20,9 +18,10 @@ def load_state():
         with open(STATE_FILE, "r") as f:
             data = json.load(f)
             data.setdefault("active_matches", {})
+            data.setdefault("finished", [])
             data.setdefault("newport_rank", None)
             return data
-    return {"active_matches": {}, "newport_rank": None}
+    return {"active_matches": {}, "finished": [], "newport_rank": None}
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
@@ -32,7 +31,7 @@ def send_discord(message):
     requests.post(WEBHOOK_URL, json={"content": message})
 
 def get_bbc_team_rank(team_name):
-    res = requests.get(BBC_TABLE_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+    res = requests.get(BBC_TABLE_URL, headers=HEADERS, timeout=15)
     soup = BeautifulSoup(res.text, "html.parser")
     for row in soup.select("table tbody tr"):
         cols = [c.get_text(" ", strip=True) for c in row.find_all(["th", "td"])]
@@ -43,66 +42,67 @@ def get_bbc_team_rank(team_name):
                 return int(rank_digits), pts
     return None, None
 
+def get_bbc_matches():
+    res = requests.get(BBC_SCORES_URL, headers=HEADERS, timeout=15)
+    soup = BeautifulSoup(res.text, "html.parser")
+    matches = []
+
+    for card in soup.select('[data-testid="fixture"], li[class*="Fixture"]'):
+        teams = [t.get_text(strip=True) for t in card.select('[class*="TeamName"] span, [class*="TeamName"]')]
+        # Deduplicate while preserving order
+        seen = set()
+        clean_teams = [x for x in teams if not (x in seen or seen.add(x))]
+
+        scores = [s.get_text(strip=True) for s in card.select('[class*="HomeScore"], [class*="AwayScore"]')]
+        status_el = card.select_one('[class*="MatchProgress"], [class*="Status"]')
+        status_text = status_el.get_text(" ", strip=True) if status_el else ""
+
+        if len(clean_teams) >= 2 and len(scores) >= 2 and scores[0].isdigit() and scores[1].isdigit():
+            matches.append({
+                "id": f"{clean_teams[0]}_vs_{clean_teams[1]}",
+                "home": clean_teams[0],
+                "away": clean_teams[1],
+                "h_goals": int(scores[0]),
+                "a_goals": int(scores[1]),
+                "status": status_text
+            })
+    return matches
+
 def main():
     state = load_state()
     alerts = []
+    matches = get_bbc_matches()
 
-    raw_res = requests.get(
-        f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
-        headers=HEADERS
-    )
-    raw_res = requests.get(
-    f"{API_BASE}/fixtures?league={LEAGUE_ID}&live=all",
-    headers=HEADERS
-    )
-    print("Status:", raw_res.status_code, "Body:", raw_res.text[:300])
-    live_fixtures = raw_res.json().get("response", [])
+    has_live_or_new_ft = False
 
-    live_fixtures = raw_res.json().get("response", [])
-    current_live_ids = set()
-
-    # 1. Process currently live matches
-    for match in live_fixtures:
-        fix_id = str(match["fixture"]["id"])
-        current_live_ids.add(fix_id)
-
-        home = match["teams"]["home"]["name"]
-        away = match["teams"]["away"]["name"]
-        h_goals = match["goals"]["home"] or 0
-        a_goals = match["goals"]["away"] or 0
-        elapsed = match["fixture"]["status"]["elapsed"]
+    for m in matches:
+        fix_id = m["id"]
+        home, away = m["home"], m["away"]
+        h_goals, a_goals = m["h_goals"], m["a_goals"]
+        status = m["status"]
         current_score = f"{h_goals}-{a_goals}"
+        is_ft = "FT" in status.upper() or "FULL TIME" in status.upper()
 
-        prev_match = state["active_matches"].get(fix_id)
-        if prev_match and prev_match["score"] != current_score:
-            alerts.append(f"⚽ **GOAL!** ({elapsed}') **{home} {h_goals} - {a_goals} {away}**")
+        if is_ft:
+            if fix_id not in state["finished"]:
+                has_live_or_new_ft = True
+                prev = state["active_matches"].get(fix_id)
+                if prev and prev["score"] != current_score:
+                    alerts.append(f"⚽ **LATE GOAL!** (90+') **{home} {h_goals} - {a_goals} {away}**")
+                alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**")
+                state["finished"].append(fix_id)
+                state["active_matches"].pop(fix_id, None)
+        else:
+            has_live_or_new_ft = True
+            prev = state["active_matches"].get(fix_id)
+            if prev and prev["score"] != current_score:
+                alerts.append(f"⚽ **GOAL!** ({status}) **{home} {h_goals} - {a_goals} {away}**")
+            state["active_matches"][fix_id] = {"score": current_score}
 
-        state["active_matches"][fix_id] = {
-            "home": home,
-            "away": away,
-            "h_goals": h_goals,
-            "a_goals": a_goals,
-            "score": current_score
-        }
-
-    # 2. Detect any previously live matches that have now finished (dropped from live=all)
-    finished_ids = []
-    for fix_id, m_info in state["active_matches"].items():
-        if fix_id not in current_live_ids:
-            alerts.append(
-                f"🏁 **FULL TIME:** **{m_info['home']} {m_info['h_goals']} - {m_info['a_goals']} {m_info['away']}**"
-            )
-            finished_ids.append(fix_id)
-
-    for fix_id in finished_ids:
-        del state["active_matches"][fix_id]
-
-    # Exit quietly if no games are live and no games just finished
-    if not live_fixtures and not finished_ids:
+    if not has_live_or_new_ft:
         print("No live or newly finished League Two matches right now.")
         return
 
-    # 3. Check Newport County's live table position on BBC Sport
     rank, pts = get_bbc_team_rank(TARGET_TEAM)
     if rank is not None:
         prev_rank = state.get("newport_rank")
@@ -113,7 +113,6 @@ def main():
             )
         state["newport_rank"] = rank
 
-    # 4. Send Discord alert or NO CHANGES heartbeat
     if alerts:
         send_discord("\n".join(alerts))
     else:
@@ -123,3 +122,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
