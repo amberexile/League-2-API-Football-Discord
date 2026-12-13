@@ -1,27 +1,5 @@
 {
   "active_matches": {
-    "s-58gznr7rwmgnliua3iijo89hw": {
-      "score": "4-1",
-      "h_goals": 4,
-      "a_goals": 1,
-      "scorers": [
-        "K. Havertz (pen) (9')",
-        "M. \u00d8degaard (pen) (52')",
-        "M. \u00d8degaard (75')",
-        "Bruno Guimar\u00e3es (56')",
-        "J. Hill (32')"
-      ]
-    },
-    "s-58tbc0usxl6an1oh9cg1v53x0": {
-      "score": "2-1",
-      "h_goals": 2,
-      "a_goals": 1,
-      "scorers": [
-        "P. Gro\u00df (21')",
-        "C. Kostoulas (61')",
-        "T. Dibling (72')"
-      ]
-    },
     "s-5bk5c0hvynox7fi45fjoazcwk": {
       "score": "2-2",
       "h_goals": 2,
@@ -34,6 +12,9 @@
       ]
     }
   },
-  "finished": [],
+  "finished": [
+    "s-58gznr7rwmgnliua3iijo89hw",
+    "s-58tbc0usxl6an1oh9cg1v53x0"
+  ],
   "target_rank": 3
 }
