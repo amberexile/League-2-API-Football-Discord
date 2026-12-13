@@ -1,12 +1,12 @@
 import os
 import json
+from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport"
 STATE_FILE = "state.json"
-BBC_SCORES_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/scores-fixtures/2026-12-12"
 BBC_TABLE_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/table"
 
 HEADERS = {
@@ -42,51 +42,51 @@ def get_bbc_team_rank(team_name):
                 return int(rank_digits), pts
     return None, None
 
-def find_events_in_json(obj, found):
-    if isinstance(obj, dict):
-        if "home" in obj and "away" in obj and isinstance(obj["home"], dict) and isinstance(obj["away"], dict):
-            h_name = obj["home"].get("fullName") or obj["home"].get("shortName") or obj["home"].get("name")
-            a_name = obj["away"].get("fullName") or obj["away"].get("shortName") or obj["away"].get("name")
-            h_score = obj["home"].get("score")
-            a_score = obj["away"].get("score")
-            status = obj.get("status") or obj.get("periodLabel") or ""
-            if isinstance(status, dict):
-                status = status.get("value") or status.get("accessibleText") or ""
-            if h_name and a_name and h_score is not None and a_score is not None:
-                found.append({
-                    "id": str(obj.get("id") or f"{h_name}_vs_{a_name}"),
-                    "home": h_name,
-                    "away": a_name,
-                    "h_goals": int(h_score),
-                    "a_goals": int(a_score),
-                    "status": str(status)
-                })
-        for v in obj.values():
-            find_events_in_json(v, found)
-    elif isinstance(obj, list):
-        for item in obj:
-            find_events_in_json(item, found)
-
-def get_bbc_matches():
-    res = requests.get(BBC_SCORES_URL, headers=HEADERS, timeout=15)
-    soup = BeautifulSoup(res.text, "html.parser")
+def get_bbc_matches(date_str):
+    url = (
+        "https://"
+        + f"web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scores-fixtures"
+        + f"?selectedEndDate={date_str}&selectedStartDate={date_str}"
+        + "&todayDate=" + date_str
+        + "&urn=urn%3Abbc%3Asportsdata%3Afootball%3Atournament%3Aleague-two&useSdApi=false"
+    )
+    res = requests.get(url, headers=HEADERS, timeout=15)
+    print("BBC API Status:", res.status_code)
+    data = res.json()
     matches = []
 
-    next_data = soup.find("script", id="__NEXT_DATA__")
-    if next_data and next_data.string:
-        data = json.loads(next_data.string)
-        find_events_in_json(data, matches)
+    for group in data.get("eventGroups", []):
+        for sec in group.get("secondaryGroups", []):
+            for ev in sec.get("events", []):
+                home = ev.get("home", {})
+                away = ev.get("away", {})
+                h_name = home.get("fullName") or home.get("shortName")
+                a_name = away.get("fullName") or away.get("shortName")
+                h_score = home.get("score")
+                a_score = away.get("score")
+                status = ev.get("status", "")
+                period = ev.get("periodLabel", {}).get("value", "") if isinstance(ev.get("periodLabel"), dict) else ""
 
-    # Deduplicate by match ID
-    unique = {}
-    for m in matches:
-        unique[m["id"]] = m
-    return list(unique.values())
+                if h_name and a_name and h_score is not None and a_score is not None:
+                    matches.append({
+                        "id": str(ev.get("id") or f"{h_name}_vs_{a_name}"),
+                        "home": h_name,
+                        "away": a_name,
+                        "h_goals": int(h_score),
+                        "a_goals": int(a_score),
+                        "status": f"{status} {period}".strip()
+                    })
+    return matches
 
 def main():
     state = load_state()
     alerts = []
-    matches = get_bbc_matches()
+
+    # Temporarily hardcoded to 2026-12-12 for testing; change to line below after test:
+    # date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    date_str = "2026-12-12"
+
+    matches = get_bbc_matches(date_str)
     print(f"Found {len(matches)} matches on BBC Sport.")
 
     has_live_or_new_ft = False
@@ -97,7 +97,7 @@ def main():
         h_goals, a_goals = m["h_goals"], m["a_goals"]
         status = m["status"]
         current_score = f"{h_goals}-{a_goals}"
-        is_ft = "FT" in status.upper() or "FULL" in status.upper() or "POST" in status.upper()
+        is_ft = "POST" in status.upper() or "FT" in status.upper() or "FULL" in status.upper()
 
         if is_ft:
             if fix_id not in state["finished"]:
