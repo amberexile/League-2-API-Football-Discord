@@ -5,9 +5,10 @@ import requests
 from bs4 import BeautifulSoup
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
-TARGET_TEAM = "Newport"
+TARGET_TEAM = "Leeds"
+COMPETITION = "premier-league"
 STATE_FILE = "state.json"
-BBC_TABLE_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/table"
+BBC_TABLE_URL = "https://" + f"www.bbc.co.uk/sport/football/{COMPETITION}/table"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
@@ -19,9 +20,9 @@ def load_state():
             data = json.load(f)
             data.setdefault("active_matches", {})
             data.setdefault("finished", [])
-            data.setdefault("newport_rank", None)
+            data.setdefault("target_rank", None)
             return data
-    return {"active_matches": {}, "finished": [], "newport_rank": None}
+    return {"active_matches": {}, "finished": [], "target_rank": None}
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
@@ -48,7 +49,7 @@ def get_bbc_matches(date_str):
         + f"web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scores-fixtures"
         + f"?selectedEndDate={date_str}&selectedStartDate={date_str}"
         + "&todayDate=" + date_str
-        + "&urn=urn%3Abbc%3Asportsdata%3Afootball%3Atournament%3Aleague-two&useSdApi=false"
+        + f"&urn=urn%3Abbc%3Asportsdata%3Afootball%3Atournament%3A{COMPETITION}&useSdApi=false"
     )
     res = requests.get(url, headers=HEADERS, timeout=15)
     print("BBC API Status:", res.status_code)
@@ -81,11 +82,7 @@ def get_bbc_matches(date_str):
 def main():
     state = load_state()
     alerts = []
-
-    # Temporarily hardcoded to 2026-12-12 for testing; change to line below after test:
-    # date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    
 
     matches = get_bbc_matches(date_str)
     print(f"Found {len(matches)} matches on BBC Sport.")
@@ -117,18 +114,18 @@ def main():
             state["active_matches"][fix_id] = {"score": current_score}
 
     if not has_live_or_new_ft:
-        print("No live or newly finished League Two matches right now.")
+        print("No live or newly finished matches right now.")
         return
 
     rank, pts = get_bbc_team_rank(TARGET_TEAM)
     if rank is not None:
-        prev_rank = state.get("newport_rank")
+        prev_rank = state.get("target_rank")
         if prev_rank and rank != prev_rank:
             direction = "📈 UP" if rank < prev_rank else "📉 DOWN"
             alerts.append(
                 f"{direction} **Live Table Shift:** **{TARGET_TEAM}** moved from **{prev_rank}th** to **{rank}th** ({pts} pts)."
             )
-        state["newport_rank"] = rank
+        state["target_rank"] = rank
 
     if alerts:
         send_discord("\n".join(alerts))
@@ -139,4 +136,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
