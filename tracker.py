@@ -43,6 +43,31 @@ def get_bbc_team_rank(team_name):
                 return int(rank_digits), pts
     return None, None
 
+def extract_scorers(team_obj):
+    scorers = []
+    for action_group in team_obj.get("playerActions", []) or team_obj.get("actions", []):
+        action_type = str(action_group.get("type", "")).lower()
+        if "goal" not in action_type and action_type:
+            continue
+        name_obj = action_group.get("name", {})
+        player = (
+            name_obj.get("lastName")
+            or name_obj.get("shortName")
+            or name_obj.get("fullName")
+            or action_group.get("playerName")
+            or ""
+        )
+        for act in action_group.get("actions", [action_group]):
+            if isinstance(act, dict):
+                t_label = act.get("timeLabel", {})
+                minute = t_label.get("value") if isinstance(t_label, dict) else act.get("minute")
+                is_og = "own" in str(act.get("type", "")).lower()
+                is_pen = "pen" in str(act.get("type", "")).lower()
+                tag = " (OG)" if is_og else (" (pen)" if is_pen else "")
+                if player:
+                    scorers.append(f"{player}{tag} ({minute})" if minute else f"{player}{tag}")
+    return scorers
+
 def get_bbc_matches(date_str):
     url = (
         "https://"
@@ -52,7 +77,6 @@ def get_bbc_matches(date_str):
         + f"&urn=urn%3Abbc%3Asportsdata%3Afootball%3Atournament%3A{COMPETITION}&useSdApi=false"
     )
     res = requests.get(url, headers=HEADERS, timeout=15)
-    print("BBC API Status:", res.status_code)
     data = res.json()
     matches = []
 
@@ -69,13 +93,15 @@ def get_bbc_matches(date_str):
                 period = ev.get("periodLabel", {}).get("value", "") if isinstance(ev.get("periodLabel"), dict) else ""
 
                 if h_name and a_name and h_score is not None and a_score is not None:
+                    all_scorers = extract_scorers(home) + extract_scorers(away)
                     matches.append({
                         "id": str(ev.get("id") or f"{h_name}_vs_{a_name}"),
                         "home": h_name,
                         "away": a_name,
                         "h_goals": int(h_score),
                         "a_goals": int(a_score),
-                        "status": f"{status} {period}".strip()
+                        "status": f"{status} {period}".strip(),
+                        "scorers": all_scorers
                     })
     return matches
 
@@ -85,8 +111,6 @@ def main():
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     matches = get_bbc_matches(date_str)
-    print(f"Found {len(matches)} matches on BBC Sport.")
-
     has_live_or_new_ft = False
 
     for m in matches:
@@ -94,6 +118,7 @@ def main():
         home, away = m["home"], m["away"]
         h_goals, a_goals = m["h_goals"], m["a_goals"]
         status = m["status"]
+        scorers = m["scorers"]
         current_score = f"{h_goals}-{a_goals}"
         is_ft = "POST" in status.upper() or "FT" in status.upper() or "FULL" in status.upper()
 
@@ -102,16 +127,21 @@ def main():
                 has_live_or_new_ft = True
                 prev = state["active_matches"].get(fix_id)
                 if prev and prev["score"] != current_score:
-                    alerts.append(f"⚽ **LATE GOAL!** (90+') **{home} {h_goals} - {a_goals} {away}**")
-                alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**")
+                    new_scorers = [s for s in scorers if s not in prev.get("scorers", [])]
+                    scorer_txt = f" — *Goal: {', '.join(new_scorers)}*" if new_scorers else ""
+                    alerts.append(f"⚽ **LATE GOAL!** (90+') **{home} {h_goals} - {a_goals} {away}**{scorer_txt}")
+                all_scorers_txt = f" ({', '.join(scorers)})" if scorers else ""
+                alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**{all_scorers_txt}")
                 state["finished"].append(fix_id)
                 state["active_matches"].pop(fix_id, None)
         else:
             has_live_or_new_ft = True
             prev = state["active_matches"].get(fix_id)
             if prev and prev["score"] != current_score:
-                alerts.append(f"⚽ **GOAL!** ({status}) **{home} {h_goals} - {a_goals} {away}**")
-            state["active_matches"][fix_id] = {"score": current_score}
+                new_scorers = [s for s in scorers if s not in prev.get("scorers", [])]
+                scorer_txt = f" — *Goal: {', '.join(new_scorers)}*" if new_scorers else ""
+                alerts.append(f"⚽ **GOAL!** ({status}) **{home} {h_goals} - {a_goals} {away}**{scorer_txt}")
+            state["active_matches"][fix_id] = {"score": current_score, "scorers": scorers}
 
     if not has_live_or_new_ft:
         print("No live or newly finished matches right now.")
