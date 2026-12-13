@@ -7,7 +7,6 @@ WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport"
 STATE_FILE = "state.json"
 BBC_SCORES_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/scores-fixtures/2026-12-12"
-
 BBC_TABLE_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/table"
 
 HEADERS = {
@@ -43,36 +42,52 @@ def get_bbc_team_rank(team_name):
                 return int(rank_digits), pts
     return None, None
 
+def find_events_in_json(obj, found):
+    if isinstance(obj, dict):
+        if "home" in obj and "away" in obj and isinstance(obj["home"], dict) and isinstance(obj["away"], dict):
+            h_name = obj["home"].get("fullName") or obj["home"].get("shortName") or obj["home"].get("name")
+            a_name = obj["away"].get("fullName") or obj["away"].get("shortName") or obj["away"].get("name")
+            h_score = obj["home"].get("score")
+            a_score = obj["away"].get("score")
+            status = obj.get("status") or obj.get("periodLabel") or ""
+            if isinstance(status, dict):
+                status = status.get("value") or status.get("accessibleText") or ""
+            if h_name and a_name and h_score is not None and a_score is not None:
+                found.append({
+                    "id": str(obj.get("id") or f"{h_name}_vs_{a_name}"),
+                    "home": h_name,
+                    "away": a_name,
+                    "h_goals": int(h_score),
+                    "a_goals": int(a_score),
+                    "status": str(status)
+                })
+        for v in obj.values():
+            find_events_in_json(v, found)
+    elif isinstance(obj, list):
+        for item in obj:
+            find_events_in_json(item, found)
+
 def get_bbc_matches():
     res = requests.get(BBC_SCORES_URL, headers=HEADERS, timeout=15)
     soup = BeautifulSoup(res.text, "html.parser")
     matches = []
 
-    for card in soup.select('[data-testid="fixture"], li[class*="Fixture"]'):
-        teams = [t.get_text(strip=True) for t in card.select('[class*="TeamName"] span, [class*="TeamName"]')]
-        # Deduplicate while preserving order
-        seen = set()
-        clean_teams = [x for x in teams if not (x in seen or seen.add(x))]
+    next_data = soup.find("script", id="__NEXT_DATA__")
+    if next_data and next_data.string:
+        data = json.loads(next_data.string)
+        find_events_in_json(data, matches)
 
-        scores = [s.get_text(strip=True) for s in card.select('[class*="HomeScore"], [class*="AwayScore"]')]
-        status_el = card.select_one('[class*="MatchProgress"], [class*="Status"]')
-        status_text = status_el.get_text(" ", strip=True) if status_el else ""
-
-        if len(clean_teams) >= 2 and len(scores) >= 2 and scores[0].isdigit() and scores[1].isdigit():
-            matches.append({
-                "id": f"{clean_teams[0]}_vs_{clean_teams[1]}",
-                "home": clean_teams[0],
-                "away": clean_teams[1],
-                "h_goals": int(scores[0]),
-                "a_goals": int(scores[1]),
-                "status": status_text
-            })
-    return matches
+    # Deduplicate by match ID
+    unique = {}
+    for m in matches:
+        unique[m["id"]] = m
+    return list(unique.values())
 
 def main():
     state = load_state()
     alerts = []
     matches = get_bbc_matches()
+    print(f"Found {len(matches)} matches on BBC Sport.")
 
     has_live_or_new_ft = False
 
@@ -82,7 +97,7 @@ def main():
         h_goals, a_goals = m["h_goals"], m["a_goals"]
         status = m["status"]
         current_score = f"{h_goals}-{a_goals}"
-        is_ft = "FT" in status.upper() or "FULL TIME" in status.upper()
+        is_ft = "FT" in status.upper() or "FULL" in status.upper() or "POST" in status.upper()
 
         if is_ft:
             if fix_id not in state["finished"]:
