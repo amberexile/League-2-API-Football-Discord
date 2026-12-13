@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport"
 STATE_FILE = "state.json"
-BBC_SCORES_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/scores-fixtures"
+BBC_SCORES_URL = "https://" + "BBC_SCORES_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/scores-fixtures/2026-12-12"
 BBC_TABLE_URL = "https://" + "www.bbc.co.uk/sport/football/league-two/table"
 
 HEADERS = {
