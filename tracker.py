@@ -106,7 +106,7 @@ def get_bbc_matches(date_str):
                         "away": a_name,
                         "h_goals": int(h_score),
                         "a_goals": int(a_score),
-                        "status": f"{status} {period}".strip(),
+                        "status": period or status,
                         "scorers": all_scorers
                     })
     return matches
