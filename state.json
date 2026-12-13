@@ -1,11 +1,12 @@
 {
   "active_matches": {
     "s-595pfbebhs2hjuzkcj7sx8a38": {
-      "score": "0-2",
+      "score": "0-3",
       "h_goals": 0,
-      "a_goals": 2,
+      "a_goals": 3,
       "scorers": [
         "N. Jackson (13')",
+        "N. Jackson (49')",
         "J. Manzambi (18')"
       ]
     }
@@ -15,5 +16,5 @@
     "s-58tbc0usxl6an1oh9cg1v53x0",
     "s-5bk5c0hvynox7fi45fjoazcwk"
   ],
-  "target_rank": 9
+  "target_rank": 8
 }
