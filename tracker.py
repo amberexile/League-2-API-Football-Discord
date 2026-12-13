@@ -5,8 +5,8 @@ import requests
 from bs4 import BeautifulSoup
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
-TARGET_TEAM = "Aston"
-COMPETITION = "premier-league"
+TARGET_TEAM = "Newport"
+COMPETITION = "league-two"
 STATE_FILE = "state.json"
 BBC_TABLE_URL = "https://" + f"www.bbc.co.uk/sport/football/{COMPETITION}/table"
 
