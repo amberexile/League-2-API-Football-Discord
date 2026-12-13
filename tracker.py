@@ -28,13 +28,8 @@ def save_state(state):
     with open(STATE_FILE, "w") as f:
         json.dump(state, f, indent=2)
 
-def send_discord(content=None, embeds=None):
-    payload = {}
-    if content:
-        payload["content"] = content
-    if embeds:
-        payload["embeds"] = embeds
-    requests.post(WEBHOOK_URL, json=payload)
+def send_discord(message):
+    requests.post(WEBHOOK_URL, json={"content": message})
 
 def get_bbc_team_rank(team_name):
     res = requests.get(BBC_TABLE_URL, headers=HEADERS, timeout=15)
@@ -73,23 +68,11 @@ def extract_scorers(team_obj):
                     scorers.append(f"{player}{tag} ({minute})" if minute else f"{player}{tag}")
     return scorers
 
-def build_goal_embed(label, time_str, home, h_goals, away, a_goals, prev_h, prev_a, new_scorers):
-    if h_goals > prev_h and a_goals == prev_a:
-        scorer_team = home
-    elif a_goals > prev_a and h_goals == prev_h:
-        scorer_team = away
-    else:
-        scorer_team = f"{home} & {away}"
-
+def format_goal_text(label, time_str, home, h_goals, away, a_goals, prev_h, prev_a, new_scorers):
     home_fmt = f"🔴 **{home}**" if h_goals > prev_h else home
     away_fmt = f"🔴 **{away}**" if a_goals > prev_a else away
-    scorer_txt = f"\n⚽ **Scorer:** **{', '.join(new_scorers)}**" if new_scorers else ""
-
-    return {
-        "title": f"🚨 {label} ({time_str}) — {scorer_team}",
-        "description": f"{home_fmt} **{h_goals} - {a_goals}** {away_fmt}{scorer_txt}",
-        "color": 15548997
-    }
+    scorer_txt = f" — 🔴 *{', '.join(new_scorers)}*" if new_scorers else ""
+    return f"⚽ **{label}** ({time_str}) {home_fmt} **{h_goals} - {a_goals}** {away_fmt}{scorer_txt}"
 
 def get_bbc_matches(date_str):
     url = (
@@ -130,8 +113,7 @@ def get_bbc_matches(date_str):
 
 def main():
     state = load_state()
-    text_alerts = []
-    goal_embeds = []
+    alerts = []
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     matches = get_bbc_matches(date_str)
@@ -154,9 +136,9 @@ def main():
                     prev_h = prev.get("h_goals", h_goals)
                     prev_a = prev.get("a_goals", a_goals)
                     new_scorers = [s for s in scorers if s not in prev.get("scorers", [])]
-                    goal_embeds.append(build_goal_embed("LATE GOAL!", "90+'", home, h_goals, away, a_goals, prev_h, prev_a, new_scorers))
+                    alerts.append(format_goal_text("LATE GOAL!", "90+'", home, h_goals, away, a_goals, prev_h, prev_a, new_scorers))
                 all_scorers_txt = f" ({', '.join(scorers)})" if scorers else ""
-                text_alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**{all_scorers_txt}")
+                alerts.append(f"🏁 **FULL TIME:** **{home} {h_goals} - {a_goals} {away}**{all_scorers_txt}")
                 state["finished"].append(fix_id)
                 state["active_matches"].pop(fix_id, None)
         else:
@@ -166,7 +148,7 @@ def main():
                 prev_h = prev.get("h_goals", h_goals)
                 prev_a = prev.get("a_goals", a_goals)
                 new_scorers = [s for s in scorers if s not in prev.get("scorers", [])]
-                goal_embeds.append(build_goal_embed("GOAL!", status, home, h_goals, away, a_goals, prev_h, prev_a, new_scorers))
+                alerts.append(format_goal_text("GOAL!", status, home, h_goals, away, a_goals, prev_h, prev_a, new_scorers))
             state["active_matches"][fix_id] = {
                 "score": current_score,
                 "h_goals": h_goals,
@@ -183,18 +165,15 @@ def main():
         prev_rank = state.get("target_rank")
         if prev_rank and rank != prev_rank:
             direction = "📈 UP" if rank < prev_rank else "📉 DOWN"
-            text_alerts.append(
+            alerts.append(
                 f"{direction} **Live Table Shift:** **{TARGET_TEAM}** moved from **{prev_rank}th** to **{rank}th** ({pts} pts)."
             )
         state["target_rank"] = rank
 
-    if text_alerts or goal_embeds:
-        send_discord(
-            content="\n".join(text_alerts) if text_alerts else None,
-            embeds=goal_embeds[:10] if goal_embeds else None
-        )
+    if alerts:
+        send_discord("\n".join(alerts))
     else:
-        send_discord(content="⏱️ **NO CHANGES**")
+        send_discord("⏱️ **NO CHANGES**")
 
     save_state(state)
 
