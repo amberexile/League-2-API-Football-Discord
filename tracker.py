@@ -84,7 +84,8 @@ def main():
 
     # Temporarily hardcoded to 2026-12-12 for testing; change to line below after test:
     # date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    date_str = "2026-12-12"
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    
 
     matches = get_bbc_matches(date_str)
     print(f"Found {len(matches)} matches on BBC Sport.")
