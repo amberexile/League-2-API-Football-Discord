@@ -1,20 +1,9 @@
 {
-  "active_matches": {
-    "s-5bk5c0hvynox7fi45fjoazcwk": {
-      "score": "2-2",
-      "h_goals": 2,
-      "a_goals": 2,
-      "scorers": [
-        "W. Isidor (4')",
-        "L. O'Nien (61')",
-        "D. Ndoye (45'+2)",
-        "L. Delap (52')"
-      ]
-    }
-  },
+  "active_matches": {},
   "finished": [
     "s-58gznr7rwmgnliua3iijo89hw",
-    "s-58tbc0usxl6an1oh9cg1v53x0"
+    "s-58tbc0usxl6an1oh9cg1v53x0",
+    "s-5bk5c0hvynox7fi45fjoazcwk"
   ],
   "target_rank": 3
 }
