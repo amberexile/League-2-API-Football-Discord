@@ -2,6 +2,8 @@
   "active_matches": {
     "s-58gznr7rwmgnliua3iijo89hw": {
       "score": "3-1",
+      "h_goals": 3,
+      "a_goals": 1,
       "scorers": [
         "K. Havertz (pen) (9')",
         "M. \u00d8degaard (pen) (52')",
@@ -11,12 +13,16 @@
     },
     "s-58tbc0usxl6an1oh9cg1v53x0": {
       "score": "1-0",
+      "h_goals": 1,
+      "a_goals": 0,
       "scorers": [
         "P. Gro\u00df (21')"
       ]
     },
     "s-5bk5c0hvynox7fi45fjoazcwk": {
       "score": "1-2",
+      "h_goals": 1,
+      "a_goals": 2,
       "scorers": [
         "W. Isidor (4')",
         "D. Ndoye (45'+2)",
