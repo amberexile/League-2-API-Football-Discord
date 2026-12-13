@@ -1,10 +1,12 @@
 {
   "active_matches": {
     "s-595pfbebhs2hjuzkcj7sx8a38": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "N. Jackson (13')"
+      ]
     }
   },
   "finished": [
@@ -12,5 +14,5 @@
     "s-58tbc0usxl6an1oh9cg1v53x0",
     "s-5bk5c0hvynox7fi45fjoazcwk"
   ],
-  "target_rank": 12
+  "target_rank": 10
 }
