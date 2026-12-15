@@ -7,23 +7,14 @@
       "scorers": [
         "J. Mateta (35')"
       ]
-    },
-    "s-1dpzvse1ext503cc7y0qd68lw": {
-      "score": "2-1",
-      "h_goals": 2,
-      "a_goals": 1,
-      "scorers": [
-        "K. Connolly (12')",
-        "J. Payne (14')",
-        "M. Asamoah (88')"
-      ]
     }
   },
   "finished": [
     "s-58gznr7rwmgnliua3iijo89hw",
     "s-58tbc0usxl6an1oh9cg1v53x0",
     "s-5bk5c0hvynox7fi45fjoazcwk",
-    "s-595pfbebhs2hjuzkcj7sx8a38"
+    "s-595pfbebhs2hjuzkcj7sx8a38",
+    "s-1dpzvse1ext503cc7y0qd68lw"
   ],
   "target_rank": 14
 }
