@@ -12,43 +12,6 @@
         "D. Markanday (65')"
       ]
     },
-    "s-2ljzqfac159tjhgaixfhln5sk": {
-      "score": "1-0",
-      "h_goals": 1,
-      "a_goals": 0,
-      "scorers": [
-        "J. Daley (85')"
-      ]
-    },
-    "s-2lw0fegxc5znmoyffy88leo0k": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "A. Senior (OG) (21')",
-        "J. Foulkes (82')",
-        "C. Lakin (67')"
-      ]
-    },
-    "s-2mweb3rws5kmcxzynt7tz94ic": {
-      "score": "3-1",
-      "h_goals": 3,
-      "a_goals": 1,
-      "scorers": [
-        "J. Headley (32')",
-        "J. Lawrence-Gabriel (36')",
-        "K. Dempsey (76')",
-        "K. Spence (55')"
-      ]
-    },
-    "s-2n8ntpmwgkvn0fylzt20l7aj8": {
-      "score": "1-0",
-      "h_goals": 1,
-      "a_goals": 0,
-      "scorers": [
-        "D. Brown (65')"
-      ]
-    },
     "s-2nwr49ys5ewkisvw5ffzodfys": {
       "score": "1-1",
       "h_goals": 1,
@@ -57,37 +20,17 @@
         "R. Smith (56')",
         "L. Sousa (86')"
       ]
-    },
-    "s-2o8lkgwhu5dtzux9qxwi6plas": {
-      "score": "4-1",
-      "h_goals": 4,
-      "a_goals": 1,
-      "scorers": [
-        "H. Boyes (14')",
-        "O. Pearce (28')",
-        "O. Pearce (pen) (50')",
-        "R. Fallowfield (89')",
-        "J. Arthurs (71')"
-      ]
-    },
-    "s-2m7yea6d8g2vd0t1nkpl02gwk": {
-      "score": "0-0",
-      "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
-    },
-    "s-2nkrffhdlu7ogeqjbf2j98is4": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "A. Munda (46')",
-        "S. Finley (76')"
-      ]
     }
   },
   "finished": [
-    "s-2mkfjmzkm13s8uj2pb3ejfc44"
+    "s-2mkfjmzkm13s8uj2pb3ejfc44",
+    "s-2ljzqfac159tjhgaixfhln5sk",
+    "s-2lw0fegxc5znmoyffy88leo0k",
+    "s-2m7yea6d8g2vd0t1nkpl02gwk",
+    "s-2mweb3rws5kmcxzynt7tz94ic",
+    "s-2n8ntpmwgkvn0fylzt20l7aj8",
+    "s-2nkrffhdlu7ogeqjbf2j98is4",
+    "s-2o8lkgwhu5dtzux9qxwi6plas"
   ],
   "target_rank": 15
 }
