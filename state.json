@@ -24,10 +24,12 @@
       ]
     },
     "s-2mweb3rws5kmcxzynt7tz94ic": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "J. Headley (32')"
+      ]
     },
     "s-2n8ntpmwgkvn0fylzt20l7aj8": {
       "score": "0-0",
@@ -66,5 +68,5 @@
   "finished": [
     "s-2mkfjmzkm13s8uj2pb3ejfc44"
   ],
-  "target_rank": 15
+  "target_rank": 14
 }
