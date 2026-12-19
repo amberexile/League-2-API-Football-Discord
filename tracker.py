@@ -14,8 +14,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
 
-def load_state():
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def load_state(today_str):
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r") as f:
             data = json.load(f)
@@ -24,17 +23,24 @@ def load_state():
                     "date": today_str,
                     "active_matches": data.get("active_matches", {}),
                     "finished": data.get("finished", []),
-                    "target_rank": data.get("target_rank")
+                    "target_rank": data.get("target_rank"),
+                    "daily_summary_sent": data.get("daily_summary_sent", False)
                 }
-            # New matchday: keep target_rank, automatically reset matches & finished list
+            # New matchday: keep target_rank, reset matches & summary flag automatically
             return {
                 "date": today_str,
                 "active_matches": {},
                 "finished": [],
-                "target_rank": data.get("target_rank")
+                "target_rank": data.get("target_rank"),
+                "daily_summary_sent": False
             }
-    return {"date": today_str, "active_matches": {}, "finished": [], "target_rank": None}
-
+    return {
+        "date": today_str,
+        "active_matches": {},
+        "finished": [],
+        "target_rank": None,
+        "daily_summary_sent": False
+    }
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
@@ -42,6 +48,13 @@ def save_state(state):
 
 def send_discord(message):
     requests.post(WEBHOOK_URL, json={"content": message})
+
+def ordinal(n):
+    if 11 <= (n % 100) <= 13:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
 
 def get_bbc_team_rank(team_name):
     res = requests.get(BBC_TABLE_URL, headers=HEADERS, timeout=15)
@@ -107,38 +120,55 @@ def get_bbc_matches(date_str):
                 a_name = away.get("fullName") or away.get("shortName")
                 h_score = home.get("score")
                 a_score = away.get("score")
-                status = ev.get("status", "")
+                raw_status = str(ev.get("status", ""))
                 period = ev.get("periodLabel", {}).get("value", "") if isinstance(ev.get("periodLabel"), dict) else ""
 
-                if h_name and a_name and h_score is not None and a_score is not None:
+                if h_name and a_name:
                     all_scorers = extract_scorers(home) + extract_scorers(away)
                     matches.append({
-                        "id": str(ev.get("id") or f"{h_name}_vs_{a_name}"),
+                        "id": f"{h_name}_vs_{a_name}",
                         "home": h_name,
                         "away": a_name,
-                        "h_goals": int(h_score),
-                        "a_goals": int(a_score),
-                        "status": period or status,
+                        "h_goals": int(h_score) if h_score is not None else 0,
+                        "a_goals": int(a_score) if a_score is not None else 0,
+                        "raw_status": raw_status,
+                        "display_time": period or raw_status,
                         "scorers": all_scorers
                     })
     return matches
 
 def main():
-    state = load_state()
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    state = load_state(today_str)
     alerts = []
-    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    matches = get_bbc_matches(date_str)
+    matches = get_bbc_matches(today_str)
+    if not matches:
+        print("No matches scheduled today.")
+        return
+
     has_live_or_new_ft = False
+    all_finished_today = True
 
     for m in matches:
         fix_id = m["id"]
         home, away = m["home"], m["away"]
         h_goals, a_goals = m["h_goals"], m["a_goals"]
-        status = m["status"]
+        raw_status = m["raw_status"].upper()
+        display_time = m["display_time"]
         scorers = m["scorers"]
         current_score = f"{h_goals}-{a_goals}"
-        is_ft = "POST" in status.upper() or "FT" in status.upper() or "FULL" in status.upper()
+
+        # Ignore postponed/cancelled games when checking if matchday is complete
+        if "POSTPONED" in raw_status or "CANCELLED" in raw_status or "ABANDONED" in raw_status:
+            continue
+
+        # Skip unstarted matches (PreEvent), but mark matchday as not yet finished
+        if "PRE" in raw_status:
+            all_finished_today = False
+            continue
+
+        is_ft = "POST" in raw_status or "FT" in display_time.upper() or "FULL" in display_time.upper()
 
         if is_ft:
             if fix_id not in state["finished"]:
@@ -154,13 +184,14 @@ def main():
                 state["finished"].append(fix_id)
                 state["active_matches"].pop(fix_id, None)
         else:
+            all_finished_today = False
             has_live_or_new_ft = True
             prev = state["active_matches"].get(fix_id)
             if prev and prev["score"] != current_score:
                 prev_h = prev.get("h_goals", h_goals)
                 prev_a = prev.get("a_goals", a_goals)
                 new_scorers = [s for s in scorers if s not in prev.get("scorers", [])]
-                alerts.append(format_goal_text("GOAL!", status, home, h_goals, away, a_goals, prev_h, prev_a, new_scorers))
+                alerts.append(format_goal_text("GOAL!", display_time, home, h_goals, away, a_goals, prev_h, prev_a, new_scorers))
             state["active_matches"][fix_id] = {
                 "score": current_score,
                 "h_goals": h_goals,
@@ -168,8 +199,10 @@ def main():
                 "scorers": scorers
             }
 
-    if not has_live_or_new_ft:
-        print("No live or newly finished matches right now.")
+    send_daily_summary = all_finished_today and not state.get("daily_summary_sent", False)
+
+    if not has_live_or_new_ft and not send_daily_summary:
+        print("No live matches, newly finished games, or pending daily summary.")
         return
 
     rank, pts = get_bbc_team_rank(TARGET_TEAM)
@@ -178,9 +211,17 @@ def main():
         if prev_rank and rank != prev_rank:
             direction = "📈 UP" if rank < prev_rank else "📉 DOWN"
             alerts.append(
-                f"{direction} **Live Table Shift:** **{TARGET_TEAM}** moved from **{prev_rank}th** to **{rank}th** ({pts} pts)."
+                f"{direction} **Live Table Shift:** **{TARGET_TEAM}** moved from **{ordinal(prev_rank)}** to **{ordinal(rank)}** ({pts} pts)."
             )
         state["target_rank"] = rank
+
+        if send_daily_summary:
+            alerts.append(
+                f"📊 **All Full-Time Results In:** **{TARGET_TEAM}** sit **{ordinal(rank)}** in the table (**{pts} pts**)."
+            )
+            state["daily_summary_sent"] = True
+    elif send_daily_summary:
+        state["daily_summary_sent"] = True
 
     if alerts:
         send_discord("\n".join(alerts))
