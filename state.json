@@ -11,7 +11,18 @@
     "s-2nkrffhdlu7ogeqjbf2j98is4",
     "s-2o8lkgwhu5dtzux9qxwi6plas",
     "s-2kjrcn0wocfd36xfvvzynvqc4",
-    "s-2nwr49ys5ewkisvw5ffzodfys"
+    "s-2nwr49ys5ewkisvw5ffzodfys",
+    "Northampton Town_vs_Exeter City",
+    "Accrington Stanley_vs_Chesterfield",
+    "Gillingham_vs_Cheltenham Town",
+    "Grimsby Town_vs_Barnet",
+    "Newport County_vs_Oldham Athletic",
+    "Port Vale_vs_Rotherham United",
+    "Rochdale_vs_Bristol Rovers",
+    "Swindon Town_vs_Tranmere Rovers",
+    "Walsall_vs_Shrewsbury Town",
+    "York City_vs_Crawley Town"
   ],
-  "target_rank": 15
+  "target_rank": 15,
+  "daily_summary_sent": true
 }
