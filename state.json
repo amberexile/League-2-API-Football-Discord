@@ -1,27 +1,6 @@
 {
   "date": "2026-12-19",
-  "active_matches": {
-    "s-2kjrcn0wocfd36xfvvzynvqc4": {
-      "score": "3-1",
-      "h_goals": 3,
-      "a_goals": 1,
-      "scorers": [
-        "C. Caton (15')",
-        "R. Darcy (44')",
-        "F. Rawson (75')",
-        "D. Markanday (65')"
-      ]
-    },
-    "s-2nwr49ys5ewkisvw5ffzodfys": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "R. Smith (56')",
-        "L. Sousa (86')"
-      ]
-    }
-  },
+  "active_matches": {},
   "finished": [
     "s-2mkfjmzkm13s8uj2pb3ejfc44",
     "s-2ljzqfac159tjhgaixfhln5sk",
@@ -30,7 +9,9 @@
     "s-2mweb3rws5kmcxzynt7tz94ic",
     "s-2n8ntpmwgkvn0fylzt20l7aj8",
     "s-2nkrffhdlu7ogeqjbf2j98is4",
-    "s-2o8lkgwhu5dtzux9qxwi6plas"
+    "s-2o8lkgwhu5dtzux9qxwi6plas",
+    "s-2kjrcn0wocfd36xfvvzynvqc4",
+    "s-2nwr49ys5ewkisvw5ffzodfys"
   ],
   "target_rank": 15
 }
