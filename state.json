@@ -24,11 +24,12 @@
       ]
     },
     "s-2mweb3rws5kmcxzynt7tz94ic": {
-      "score": "1-0",
-      "h_goals": 1,
+      "score": "2-0",
+      "h_goals": 2,
       "a_goals": 0,
       "scorers": [
-        "J. Headley (32')"
+        "J. Headley (32')",
+        "J. Lawrence-Gabriel (36')"
       ]
     },
     "s-2n8ntpmwgkvn0fylzt20l7aj8": {
@@ -68,5 +69,5 @@
   "finished": [
     "s-2mkfjmzkm13s8uj2pb3ejfc44"
   ],
-  "target_rank": 14
+  "target_rank": 15
 }
