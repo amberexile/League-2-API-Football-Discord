@@ -204,7 +204,7 @@ def main():
         print("No live matches, newly finished games, or pending daily summary.")
         return
 
-    rank, pts = get_bbc_team_rank(TARGET_TEAM)
+    rank, pts = get_live_team_rank(TARGET_TEAM)
     if rank is not None:
         prev_rank = state.get("target_rank")
         if prev_rank and rank != prev_rank:
