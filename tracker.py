@@ -8,8 +8,7 @@ WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"].strip()
 TARGET_TEAM = "Newport"
 COMPETITION = "league-two"
 STATE_FILE = "state.json"
-BBC_TABLE_URL = "https://" + f"www.bbc.co.uk/sport/football/{COMPETITION}/table"
-
+SKY_TABLE_URL = "https://" + "www.skysports.com/league-2-table"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
@@ -56,16 +55,16 @@ def ordinal(n):
         suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suffix}"
 
-def get_bbc_team_rank(team_name):
-    res = requests.get(BBC_TABLE_URL, headers=HEADERS, timeout=15)
+def get_live_team_rank(team_name):
+    res = requests.get(SKY_TABLE_URL, headers=HEADERS, timeout=15)
     soup = BeautifulSoup(res.text, "html.parser")
     for row in soup.select("table tbody tr"):
         cols = [c.get_text(" ", strip=True) for c in row.find_all(["th", "td"])]
-        if len(cols) >= 3 and any(team_name in col for col in cols):
+        if len(cols) >= 10 and any(team_name in col for col in cols):
             rank_digits = "".join(ch for ch in cols[0] if ch.isdigit())
-            if rank_digits:
-                pts = cols[-2]
-                return int(rank_digits), pts
+            pts_digits = "".join(ch for ch in cols[-1] if ch.isdigit())
+            if rank_digits and pts_digits:
+                return int(rank_digits), pts_digits
     return None, None
 
 def extract_scorers(team_obj):
