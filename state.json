@@ -17,11 +17,12 @@
       "scorers": []
     },
     "s-2lw0fegxc5znmoyffy88leo0k": {
-      "score": "1-0",
+      "score": "1-1",
       "h_goals": 1,
-      "a_goals": 0,
+      "a_goals": 1,
       "scorers": [
-        "A. Senior (OG) (21')"
+        "A. Senior (OG) (21')",
+        "C. Lakin (67')"
       ]
     },
     "s-2mweb3rws5kmcxzynt7tz94ic": {
@@ -35,10 +36,12 @@
       ]
     },
     "s-2n8ntpmwgkvn0fylzt20l7aj8": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "D. Brown (65')"
+      ]
     },
     "s-2nwr49ys5ewkisvw5ffzodfys": {
       "score": "1-0",
