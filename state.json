@@ -61,10 +61,12 @@
       "scorers": []
     },
     "s-2nkrffhdlu7ogeqjbf2j98is4": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "A. Munda (46')"
+      ]
     }
   },
   "finished": [
