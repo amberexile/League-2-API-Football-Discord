@@ -15,14 +15,26 @@ HEADERS = {
 }
 
 def load_state():
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r") as f:
             data = json.load(f)
-            data.setdefault("active_matches", {})
-            data.setdefault("finished", [])
-            data.setdefault("target_rank", None)
-            return data
-    return {"active_matches": {}, "finished": [], "target_rank": None}
+            if data.get("date") == today_str:
+                return {
+                    "date": today_str,
+                    "active_matches": data.get("active_matches", {}),
+                    "finished": data.get("finished", []),
+                    "target_rank": data.get("target_rank")
+                }
+            # New matchday: keep target_rank, automatically reset matches & finished list
+            return {
+                "date": today_str,
+                "active_matches": {},
+                "finished": [],
+                "target_rank": data.get("target_rank")
+            }
+    return {"date": today_str, "active_matches": {}, "finished": [], "target_rank": None}
+
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
