@@ -33,6 +33,7 @@
       "scorers": [
         "J. Headley (32')",
         "J. Lawrence-Gabriel (36')",
+        "K. Dempsey (76')",
         "K. Spence (55')"
       ]
     },
@@ -70,16 +71,17 @@
       "scorers": []
     },
     "s-2nkrffhdlu7ogeqjbf2j98is4": {
-      "score": "1-0",
+      "score": "1-1",
       "h_goals": 1,
-      "a_goals": 0,
+      "a_goals": 1,
       "scorers": [
-        "A. Munda (46')"
+        "A. Munda (46')",
+        "S. Finley (76')"
       ]
     }
   },
   "finished": [
     "s-2mkfjmzkm13s8uj2pb3ejfc44"
   ],
-  "target_rank": 14
+  "target_rank": 15
 }
