@@ -1,15 +1,6 @@
 {
   "date": "2026-12-26",
   "active_matches": {
-    "Barnet_vs_Colchester United": {
-      "score": "2-0",
-      "h_goals": 2,
-      "a_goals": 0,
-      "scorers": [
-        "K. Vincent-Young (OG) (31')",
-        "C. Lakin (46')"
-      ]
-    },
     "Bristol Rovers_vs_Walsall": {
       "score": "1-2",
       "h_goals": 1,
@@ -20,59 +11,6 @@
         "T. Sodje (24')"
       ]
     },
-    "Cheltenham Town_vs_Port Vale": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "J. Evans (57')",
-        "O. Lynch (18')"
-      ]
-    },
-    "Chesterfield_vs_Northampton Town": {
-      "score": "3-0",
-      "h_goals": 3,
-      "a_goals": 0,
-      "scorers": [
-        "L. Bonis (3')",
-        "L. Bonis (22')",
-        "L. Bonis (39')"
-      ]
-    },
-    "Crawley Town_vs_Gillingham": {
-      "score": "2-2",
-      "h_goals": 2,
-      "a_goals": 2,
-      "scorers": [
-        "C. Barker (18')",
-        "B. Heneghan (33')",
-        "R. Hale (2')",
-        "R. Hale (70')",
-        "A. Little (72')"
-      ]
-    },
-    "Exeter City_vs_Newport County": {
-      "score": "0-2",
-      "h_goals": 0,
-      "a_goals": 2,
-      "scorers": [
-        "K. Etete (2')",
-        "H. Biggins (76')"
-      ]
-    },
-    "Oldham Athletic_vs_York City": {
-      "score": "5-1",
-      "h_goals": 5,
-      "a_goals": 1,
-      "scorers": [
-        "G. Scott-Morriss (32')",
-        "T. Hill (40')",
-        "J. Robson (44')",
-        "M. Fondop (59')",
-        "E. Nevitt (64')",
-        "G. Scott-Morriss (OG) (7')"
-      ]
-    },
     "Rotherham United_vs_Rochdale": {
       "score": "1-1",
       "h_goals": 1,
@@ -80,33 +18,6 @@
       "scorers": [
         "J. Buyabu (33')",
         "H. Gilmour (29')"
-      ]
-    },
-    "Salford City_vs_Grimsby Town": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "M. Langstaff (35')",
-        "S. Finch (33')"
-      ]
-    },
-    "Shrewsbury Town_vs_Swindon Town": {
-      "score": "0-1",
-      "h_goals": 0,
-      "a_goals": 1,
-      "scorers": [
-        "O. Palmer (15')"
-      ]
-    },
-    "Tranmere Rovers_vs_Accrington Stanley": {
-      "score": "3-0",
-      "h_goals": 3,
-      "a_goals": 0,
-      "scorers": [
-        "C. Whitaker (8')",
-        "C. Whitaker (36')",
-        "J. Davies (44')"
       ]
     },
     "Fleetwood Town_vs_Crewe Alexandra": {
@@ -120,7 +31,17 @@
       ]
     }
   },
-  "finished": [],
+  "finished": [
+    "Barnet_vs_Colchester United",
+    "Cheltenham Town_vs_Port Vale",
+    "Chesterfield_vs_Northampton Town",
+    "Crawley Town_vs_Gillingham",
+    "Exeter City_vs_Newport County",
+    "Oldham Athletic_vs_York City",
+    "Salford City_vs_Grimsby Town",
+    "Shrewsbury Town_vs_Swindon Town",
+    "Tranmere Rovers_vs_Accrington Stanley"
+  ],
   "target_rank": 12,
   "daily_summary_sent": false
 }
