@@ -99,13 +99,15 @@
       ]
     },
     "Fleetwood Town_vs_Crewe Alexandra": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "A. Cannon (28')"
+      ]
     }
   },
   "finished": [],
-  "target_rank": 12,
+  "target_rank": 11,
   "daily_summary_sent": false
 }
