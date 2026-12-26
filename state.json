@@ -85,9 +85,15 @@
       "scorers": [
         "C. Whitaker (8')"
       ]
+    },
+    "Fleetwood Town_vs_Crewe Alexandra": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
     }
   },
   "finished": [],
-  "target_rank": 11,
+  "target_rank": 12,
   "daily_summary_sent": false
 }
