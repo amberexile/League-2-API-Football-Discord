@@ -11,16 +11,6 @@
         "H. Gilmour (29')",
         "B. Bilongo (61')"
       ]
-    },
-    "Fleetwood Town_vs_Crewe Alexandra": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "A. Cannon (28')",
-        "J. Batty (49')",
-        "J. White (pen) (50')"
-      ]
     }
   },
   "finished": [
@@ -33,7 +23,8 @@
     "Salford City_vs_Grimsby Town",
     "Shrewsbury Town_vs_Swindon Town",
     "Tranmere Rovers_vs_Accrington Stanley",
-    "Bristol Rovers_vs_Walsall"
+    "Bristol Rovers_vs_Walsall",
+    "Fleetwood Town_vs_Crewe Alexandra"
   ],
   "target_rank": 12,
   "daily_summary_sent": false
