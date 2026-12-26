@@ -16,10 +16,12 @@
       ]
     },
     "Cheltenham Town_vs_Port Vale": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "O. Lynch (18')"
+      ]
     },
     "Chesterfield_vs_Northampton Town": {
       "score": "1-0",
@@ -30,10 +32,11 @@
       ]
     },
     "Crawley Town_vs_Gillingham": {
-      "score": "0-1",
-      "h_goals": 0,
+      "score": "1-1",
+      "h_goals": 1,
       "a_goals": 1,
       "scorers": [
+        "C. Barker (18')",
         "R. Hale (2')"
       ]
     },
@@ -66,10 +69,12 @@
       "scorers": []
     },
     "Shrewsbury Town_vs_Swindon Town": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "O. Palmer (15')"
+      ]
     },
     "Tranmere Rovers_vs_Accrington Stanley": {
       "score": "1-0",
