@@ -110,15 +110,17 @@
       ]
     },
     "Fleetwood Town_vs_Crewe Alexandra": {
-      "score": "1-0",
+      "score": "1-1",
       "h_goals": 1,
-      "a_goals": 0,
+      "a_goals": 1,
       "scorers": [
-        "A. Cannon (28')"
+        "A. Cannon (28')",
+        "J. Batty (49')",
+        "J. White (pen) (50')"
       ]
     }
   },
   "finished": [],
-  "target_rank": 11,
+  "target_rank": 12,
   "daily_summary_sent": false
 }
