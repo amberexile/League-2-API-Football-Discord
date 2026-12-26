@@ -8,10 +8,12 @@
       "scorers": []
     },
     "Bristol Rovers_vs_Walsall": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "A. Pressley (8')"
+      ]
     },
     "Cheltenham Town_vs_Port Vale": {
       "score": "0-0",
@@ -44,10 +46,12 @@
       ]
     },
     "Oldham Athletic_vs_York City": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "G. Scott-Morriss (OG) (7')"
+      ]
     },
     "Rotherham United_vs_Rochdale": {
       "score": "0-0",
@@ -68,13 +72,15 @@
       "scorers": []
     },
     "Tranmere Rovers_vs_Accrington Stanley": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "C. Whitaker (8')"
+      ]
     }
   },
   "finished": [],
-  "target_rank": 12,
+  "target_rank": 11,
   "daily_summary_sent": false
 }
