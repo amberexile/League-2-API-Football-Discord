@@ -1,23 +1,14 @@
 {
   "date": "2026-12-26",
   "active_matches": {
-    "Bristol Rovers_vs_Walsall": {
+    "Rotherham United_vs_Rochdale": {
       "score": "1-2",
       "h_goals": 1,
       "a_goals": 2,
       "scorers": [
-        "J. Quigley (46')",
-        "A. Pressley (8')",
-        "T. Sodje (24')"
-      ]
-    },
-    "Rotherham United_vs_Rochdale": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
         "J. Buyabu (33')",
-        "H. Gilmour (29')"
+        "H. Gilmour (29')",
+        "B. Bilongo (61')"
       ]
     },
     "Fleetwood Town_vs_Crewe Alexandra": {
@@ -40,7 +31,8 @@
     "Oldham Athletic_vs_York City",
     "Salford City_vs_Grimsby Town",
     "Shrewsbury Town_vs_Swindon Town",
-    "Tranmere Rovers_vs_Accrington Stanley"
+    "Tranmere Rovers_vs_Accrington Stanley",
+    "Bristol Rovers_vs_Walsall"
   ],
   "target_rank": 12,
   "daily_summary_sent": false
