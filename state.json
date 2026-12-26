@@ -2,10 +2,12 @@
   "date": "2026-12-26",
   "active_matches": {
     "Barnet_vs_Colchester United": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "K. Vincent-Young (OG) (31')"
+      ]
     },
     "Bristol Rovers_vs_Walsall": {
       "score": "0-2",
@@ -34,11 +36,12 @@
       ]
     },
     "Crawley Town_vs_Gillingham": {
-      "score": "1-1",
-      "h_goals": 1,
+      "score": "2-1",
+      "h_goals": 2,
       "a_goals": 1,
       "scorers": [
         "C. Barker (18')",
+        "B. Heneghan (33')",
         "R. Hale (2')"
       ]
     },
@@ -51,10 +54,11 @@
       ]
     },
     "Oldham Athletic_vs_York City": {
-      "score": "0-1",
-      "h_goals": 0,
+      "score": "1-1",
+      "h_goals": 1,
       "a_goals": 1,
       "scorers": [
+        "G. Scott-Morriss (32')",
         "G. Scott-Morriss (OG) (7')"
       ]
     },
@@ -65,10 +69,12 @@
       "scorers": []
     },
     "Salford City_vs_Grimsby Town": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "S. Finch (33')"
+      ]
     },
     "Shrewsbury Town_vs_Swindon Town": {
       "score": "0-1",
