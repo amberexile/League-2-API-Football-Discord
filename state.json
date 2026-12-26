@@ -20,22 +20,28 @@
       "scorers": []
     },
     "Chesterfield_vs_Northampton Town": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "L. Bonis (3')"
+      ]
     },
     "Crawley Town_vs_Gillingham": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "R. Hale (2')"
+      ]
     },
     "Exeter City_vs_Newport County": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "K. Etete (2')"
+      ]
     },
     "Oldham Athletic_vs_York City": {
       "score": "0-0",
@@ -69,6 +75,6 @@
     }
   },
   "finished": [],
-  "target_rank": 15,
+  "target_rank": 12,
   "daily_summary_sent": false
 }
