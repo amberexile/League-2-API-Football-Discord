@@ -8,11 +8,12 @@
       "scorers": []
     },
     "Bristol Rovers_vs_Walsall": {
-      "score": "0-1",
+      "score": "0-2",
       "h_goals": 0,
-      "a_goals": 1,
+      "a_goals": 2,
       "scorers": [
-        "A. Pressley (8')"
+        "A. Pressley (8')",
+        "T. Sodje (24')"
       ]
     },
     "Cheltenham Town_vs_Port Vale": {
@@ -24,11 +25,12 @@
       ]
     },
     "Chesterfield_vs_Northampton Town": {
-      "score": "1-0",
-      "h_goals": 1,
+      "score": "2-0",
+      "h_goals": 2,
       "a_goals": 0,
       "scorers": [
-        "L. Bonis (3')"
+        "L. Bonis (3')",
+        "L. Bonis (22')"
       ]
     },
     "Crawley Town_vs_Gillingham": {
