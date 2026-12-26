@@ -2,14 +2,15 @@
   "date": "2026-12-26",
   "active_matches": {
     "Rotherham United_vs_Rochdale": {
-      "score": "2-2",
+      "score": "2-3",
       "h_goals": 2,
-      "a_goals": 2,
+      "a_goals": 3,
       "scorers": [
         "J. Buyabu (33')",
         "L. Hannant (OG) (76')",
         "H. Gilmour (29')",
-        "B. Bilongo (61')"
+        "B. Bilongo (61')",
+        "D. Brown (90'+4)"
       ]
     }
   },
