@@ -1,28 +1,74 @@
 {
-  "date": "2026-12-19",
-  "active_matches": {},
-  "finished": [
-    "s-2mkfjmzkm13s8uj2pb3ejfc44",
-    "s-2ljzqfac159tjhgaixfhln5sk",
-    "s-2lw0fegxc5znmoyffy88leo0k",
-    "s-2m7yea6d8g2vd0t1nkpl02gwk",
-    "s-2mweb3rws5kmcxzynt7tz94ic",
-    "s-2n8ntpmwgkvn0fylzt20l7aj8",
-    "s-2nkrffhdlu7ogeqjbf2j98is4",
-    "s-2o8lkgwhu5dtzux9qxwi6plas",
-    "s-2kjrcn0wocfd36xfvvzynvqc4",
-    "s-2nwr49ys5ewkisvw5ffzodfys",
-    "Northampton Town_vs_Exeter City",
-    "Accrington Stanley_vs_Chesterfield",
-    "Gillingham_vs_Cheltenham Town",
-    "Grimsby Town_vs_Barnet",
-    "Newport County_vs_Oldham Athletic",
-    "Port Vale_vs_Rotherham United",
-    "Rochdale_vs_Bristol Rovers",
-    "Swindon Town_vs_Tranmere Rovers",
-    "Walsall_vs_Shrewsbury Town",
-    "York City_vs_Crawley Town"
-  ],
+  "date": "2026-12-26",
+  "active_matches": {
+    "Barnet_vs_Colchester United": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Bristol Rovers_vs_Walsall": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Cheltenham Town_vs_Port Vale": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Chesterfield_vs_Northampton Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Crawley Town_vs_Gillingham": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Exeter City_vs_Newport County": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Oldham Athletic_vs_York City": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Rotherham United_vs_Rochdale": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Salford City_vs_Grimsby Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Shrewsbury Town_vs_Swindon Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Tranmere Rovers_vs_Accrington Stanley": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    }
+  },
+  "finished": [],
   "target_rank": 15,
-  "daily_summary_sent": true
+  "daily_summary_sent": false
 }
