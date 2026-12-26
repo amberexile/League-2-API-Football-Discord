@@ -55,11 +55,13 @@
       ]
     },
     "Oldham Athletic_vs_York City": {
-      "score": "1-1",
-      "h_goals": 1,
+      "score": "3-1",
+      "h_goals": 3,
       "a_goals": 1,
       "scorers": [
         "G. Scott-Morriss (32')",
+        "T. Hill (40')",
+        "J. Robson (44')",
         "G. Scott-Morriss (OG) (7')"
       ]
     },
@@ -87,12 +89,13 @@
       ]
     },
     "Tranmere Rovers_vs_Accrington Stanley": {
-      "score": "2-0",
-      "h_goals": 2,
+      "score": "3-0",
+      "h_goals": 3,
       "a_goals": 0,
       "scorers": [
         "C. Whitaker (8')",
-        "C. Whitaker (36')"
+        "C. Whitaker (36')",
+        "J. Davies (44')"
       ]
     },
     "Fleetwood Town_vs_Crewe Alexandra": {
