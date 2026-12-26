@@ -1,19 +1,6 @@
 {
   "date": "2026-12-26",
-  "active_matches": {
-    "Rotherham United_vs_Rochdale": {
-      "score": "2-3",
-      "h_goals": 2,
-      "a_goals": 3,
-      "scorers": [
-        "J. Buyabu (33')",
-        "L. Hannant (OG) (76')",
-        "H. Gilmour (29')",
-        "B. Bilongo (61')",
-        "D. Brown (90'+4)"
-      ]
-    }
-  },
+  "active_matches": {},
   "finished": [
     "Barnet_vs_Colchester United",
     "Cheltenham Town_vs_Port Vale",
@@ -25,8 +12,9 @@
     "Shrewsbury Town_vs_Swindon Town",
     "Tranmere Rovers_vs_Accrington Stanley",
     "Bristol Rovers_vs_Walsall",
-    "Fleetwood Town_vs_Crewe Alexandra"
+    "Fleetwood Town_vs_Crewe Alexandra",
+    "Rotherham United_vs_Rochdale"
   ],
   "target_rank": 12,
-  "daily_summary_sent": false
+  "daily_summary_sent": true
 }
