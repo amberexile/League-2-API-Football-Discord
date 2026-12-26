@@ -11,10 +11,11 @@
       ]
     },
     "Bristol Rovers_vs_Walsall": {
-      "score": "0-2",
-      "h_goals": 0,
+      "score": "1-2",
+      "h_goals": 1,
       "a_goals": 2,
       "scorers": [
+        "J. Quigley (46')",
         "A. Pressley (8')",
         "T. Sodje (24')"
       ]
@@ -67,10 +68,12 @@
       ]
     },
     "Rotherham United_vs_Rochdale": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "H. Gilmour (29')"
+      ]
     },
     "Salford City_vs_Grimsby Town": {
       "score": "1-1",
