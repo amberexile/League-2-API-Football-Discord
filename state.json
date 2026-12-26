@@ -21,10 +21,11 @@
       ]
     },
     "Cheltenham Town_vs_Port Vale": {
-      "score": "0-1",
-      "h_goals": 0,
+      "score": "1-1",
+      "h_goals": 1,
       "a_goals": 1,
       "scorers": [
+        "J. Evans (57')",
         "O. Lynch (18')"
       ]
     },
@@ -68,10 +69,11 @@
       ]
     },
     "Rotherham United_vs_Rochdale": {
-      "score": "0-1",
-      "h_goals": 0,
+      "score": "1-1",
+      "h_goals": 1,
       "a_goals": 1,
       "scorers": [
+        "J. Buyabu (33')",
         "H. Gilmour (29')"
       ]
     },
