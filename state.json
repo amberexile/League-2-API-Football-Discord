@@ -27,12 +27,13 @@
       ]
     },
     "Chesterfield_vs_Northampton Town": {
-      "score": "2-0",
-      "h_goals": 2,
+      "score": "3-0",
+      "h_goals": 3,
       "a_goals": 0,
       "scorers": [
         "L. Bonis (3')",
-        "L. Bonis (22')"
+        "L. Bonis (22')",
+        "L. Bonis (39')"
       ]
     },
     "Crawley Town_vs_Gillingham": {
@@ -69,10 +70,11 @@
       "scorers": []
     },
     "Salford City_vs_Grimsby Town": {
-      "score": "0-1",
-      "h_goals": 0,
+      "score": "1-1",
+      "h_goals": 1,
       "a_goals": 1,
       "scorers": [
+        "M. Langstaff (35')",
         "S. Finch (33')"
       ]
     },
@@ -85,11 +87,12 @@
       ]
     },
     "Tranmere Rovers_vs_Accrington Stanley": {
-      "score": "1-0",
-      "h_goals": 1,
+      "score": "2-0",
+      "h_goals": 2,
       "a_goals": 0,
       "scorers": [
-        "C. Whitaker (8')"
+        "C. Whitaker (8')",
+        "C. Whitaker (36')"
       ]
     },
     "Fleetwood Town_vs_Crewe Alexandra": {
