@@ -6,7 +6,8 @@
       "h_goals": 1,
       "a_goals": 0,
       "scorers": [
-        "B. Perry (35')"
+        "B. Perry (35')",
+        "C. Wickham (41')"
       ]
     },
     "Crewe Alexandra_vs_Tranmere Rovers": {
@@ -49,17 +50,20 @@
       "scorers": []
     },
     "Walsall_vs_Chesterfield": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "J. Koroma (45')"
+      ]
     },
     "Accrington Stanley_vs_Rotherham United": {
-      "score": "1-0",
-      "h_goals": 1,
+      "score": "2-0",
+      "h_goals": 2,
       "a_goals": 0,
       "scorers": [
-        "T. Walton (25')"
+        "T. Walton (25')",
+        "J. Woods (41')"
       ]
     },
     "Newport County_vs_Shrewsbury Town": {
