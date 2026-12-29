@@ -16,11 +16,12 @@
       ]
     },
     "Gillingham_vs_Barnet": {
-      "score": "1-1",
-      "h_goals": 1,
+      "score": "2-1",
+      "h_goals": 2,
       "a_goals": 1,
       "scorers": [
         "W. Goodwin (9')",
+        "C. McManus (27')",
         "C. Lakin (1')"
       ]
     },
@@ -51,10 +52,12 @@
       "scorers": []
     },
     "Accrington Stanley_vs_Rotherham United": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "T. Walton (25')"
+      ]
     },
     "Newport County_vs_Shrewsbury Town": {
       "score": "0-0",
@@ -84,6 +87,6 @@
     }
   },
   "finished": [],
-  "target_rank": 12,
+  "target_rank": 13,
   "daily_summary_sent": false
 }
