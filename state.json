@@ -8,16 +8,20 @@
       "scorers": []
     },
     "Crewe Alexandra_vs_Tranmere Rovers": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "J. Tabiner (1')"
+      ]
     },
     "Gillingham_vs_Barnet": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "C. Lakin (1')"
+      ]
     },
     "Grimsby Town_vs_Oldham Athletic": {
       "score": "0-0",
@@ -42,6 +46,38 @@
       "h_goals": 0,
       "a_goals": 0,
       "scorers": []
+    },
+    "Accrington Stanley_vs_Rotherham United": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Newport County_vs_Shrewsbury Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Rochdale_vs_Salford City": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Swindon Town_vs_Exeter City": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "York City_vs_Fleetwood Town": {
+      "score": "1-0",
+      "h_goals": 1,
+      "a_goals": 0,
+      "scorers": [
+        "J. Stones (2')"
+      ]
     }
   },
   "finished": [],
