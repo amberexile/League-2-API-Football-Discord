@@ -92,13 +92,14 @@
       "scorers": []
     },
     "York City_vs_Fleetwood Town": {
-      "score": "2-1",
+      "score": "2-2",
       "h_goals": 2,
-      "a_goals": 1,
+      "a_goals": 2,
       "scorers": [
         "J. Stones (2')",
         "J. Stones (52')",
-        "D. Andrew (47')"
+        "D. Andrew (47')",
+        "A. Murphy (60')"
       ]
     }
   },
