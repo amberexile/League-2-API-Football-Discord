@@ -58,12 +58,13 @@
       ]
     },
     "Accrington Stanley_vs_Rotherham United": {
-      "score": "2-0",
-      "h_goals": 2,
+      "score": "3-0",
+      "h_goals": 3,
       "a_goals": 0,
       "scorers": [
         "T. Walton (25')",
-        "J. Woods (41')"
+        "J. Woods (41')",
+        "J. Anderson (50')"
       ]
     },
     "Newport County_vs_Shrewsbury Town": {
@@ -87,11 +88,12 @@
       "scorers": []
     },
     "York City_vs_Fleetwood Town": {
-      "score": "1-0",
+      "score": "1-1",
       "h_goals": 1,
-      "a_goals": 0,
+      "a_goals": 1,
       "scorers": [
-        "J. Stones (2')"
+        "J. Stones (2')",
+        "D. Andrew (47')"
       ]
     }
   },
