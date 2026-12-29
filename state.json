@@ -25,10 +25,12 @@
       ]
     },
     "Grimsby Town_vs_Oldham Athletic": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "C. Doyle (18')"
+      ]
     },
     "Northampton Town_vs_Cheltenham Town": {
       "score": "0-0",
