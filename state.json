@@ -31,17 +31,6 @@
         "C. Lakin (1')"
       ]
     },
-    "Grimsby Town_vs_Oldham Athletic": {
-      "score": "2-1",
-      "h_goals": 2,
-      "a_goals": 1,
-      "scorers": [
-        "C. Doyle (18')",
-        "H. Rodgers (40')",
-        "K. Drummond (78')",
-        "K. Drummond (85')"
-      ]
-    },
     "Northampton Town_vs_Cheltenham Town": {
       "score": "1-0",
       "h_goals": 1,
@@ -52,16 +41,19 @@
       ]
     },
     "Port Vale_vs_Bristol Rovers": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "K. Figueroa (88')"
+      ]
     },
     "Walsall_vs_Chesterfield": {
-      "score": "0-1",
-      "h_goals": 0,
+      "score": "1-1",
+      "h_goals": 1,
       "a_goals": 1,
       "scorers": [
+        "R. Smith (89')",
         "J. Koroma (45')"
       ]
     },
@@ -111,7 +103,9 @@
       ]
     }
   },
-  "finished": [],
+  "finished": [
+    "Grimsby Town_vs_Oldham Athletic"
+  ],
   "target_rank": 14,
   "daily_summary_sent": false
 }
