@@ -1,31 +1,6 @@
 {
   "date": "2026-12-29",
-  "active_matches": {
-    "Walsall_vs_Chesterfield": {
-      "score": "1-1",
-      "h_goals": 1,
-      "a_goals": 1,
-      "scorers": [
-        "R. Smith (89')",
-        "R. Smith (90'+8)",
-        "J. Koroma (45')",
-        "K. McFadzean (90'+3)"
-      ]
-    },
-    "Accrington Stanley_vs_Rotherham United": {
-      "score": "3-3",
-      "h_goals": 3,
-      "a_goals": 3,
-      "scorers": [
-        "T. Walton (25')",
-        "J. Woods (41')",
-        "J. Anderson (50')",
-        "K. Lolos (70')",
-        "S. Aljofree (72')",
-        "L. Agbaire (90'+6)"
-      ]
-    }
-  },
+  "active_matches": {},
   "finished": [
     "Grimsby Town_vs_Oldham Athletic",
     "Colchester United_vs_Crawley Town",
@@ -36,8 +11,10 @@
     "Port Vale_vs_Bristol Rovers",
     "Rochdale_vs_Salford City",
     "Swindon Town_vs_Exeter City",
-    "York City_vs_Fleetwood Town"
+    "York City_vs_Fleetwood Town",
+    "Accrington Stanley_vs_Rotherham United",
+    "Walsall_vs_Chesterfield"
   ],
   "target_rank": 13,
-  "daily_summary_sent": false
+  "daily_summary_sent": true
 }
