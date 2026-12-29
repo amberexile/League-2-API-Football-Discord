@@ -1,111 +1,43 @@
 {
   "date": "2026-12-29",
   "active_matches": {
-    "Colchester United_vs_Crawley Town": {
-      "score": "3-0",
-      "h_goals": 3,
-      "a_goals": 0,
-      "scorers": [
-        "B. Perry (35')",
-        "J. Payne (55')",
-        "J. Payne (74')",
-        "C. Wickham (41')"
-      ]
-    },
-    "Crewe Alexandra_vs_Tranmere Rovers": {
-      "score": "1-0",
-      "h_goals": 1,
-      "a_goals": 0,
-      "scorers": [
-        "J. Tabiner (1')"
-      ]
-    },
-    "Gillingham_vs_Barnet": {
-      "score": "3-1",
-      "h_goals": 3,
-      "a_goals": 1,
-      "scorers": [
-        "W. Goodwin (9')",
-        "W. Goodwin (58')",
-        "C. McManus (27')",
-        "C. Lakin (1')"
-      ]
-    },
-    "Northampton Town_vs_Cheltenham Town": {
-      "score": "1-0",
-      "h_goals": 1,
-      "a_goals": 0,
-      "scorers": [
-        "O. Dale (74')",
-        "S. McWilliams (57')"
-      ]
-    },
-    "Port Vale_vs_Bristol Rovers": {
-      "score": "1-0",
-      "h_goals": 1,
-      "a_goals": 0,
-      "scorers": [
-        "K. Figueroa (88')"
-      ]
-    },
     "Walsall_vs_Chesterfield": {
       "score": "1-1",
       "h_goals": 1,
       "a_goals": 1,
       "scorers": [
         "R. Smith (89')",
-        "J. Koroma (45')"
+        "R. Smith (90'+8)",
+        "J. Koroma (45')",
+        "K. McFadzean (90'+3)"
       ]
     },
     "Accrington Stanley_vs_Rotherham United": {
-      "score": "3-2",
+      "score": "3-3",
       "h_goals": 3,
-      "a_goals": 2,
+      "a_goals": 3,
       "scorers": [
         "T. Walton (25')",
         "J. Woods (41')",
         "J. Anderson (50')",
         "K. Lolos (70')",
-        "S. Aljofree (72')"
-      ]
-    },
-    "Newport County_vs_Shrewsbury Town": {
-      "score": "0-0",
-      "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
-    },
-    "Rochdale_vs_Salford City": {
-      "score": "0-0",
-      "h_goals": 0,
-      "a_goals": 0,
-      "scorers": [
-        "R. East (38')"
-      ]
-    },
-    "Swindon Town_vs_Exeter City": {
-      "score": "0-1",
-      "h_goals": 0,
-      "a_goals": 1,
-      "scorers": [
-        "E. Sutherland (68')"
-      ]
-    },
-    "York City_vs_Fleetwood Town": {
-      "score": "2-2",
-      "h_goals": 2,
-      "a_goals": 2,
-      "scorers": [
-        "J. Stones (2')",
-        "J. Stones (52')",
-        "D. Andrew (47')",
-        "A. Murphy (60')"
+        "S. Aljofree (72')",
+        "L. Agbaire (90'+6)"
       ]
     }
   },
   "finished": [
-    "Grimsby Town_vs_Oldham Athletic"
+    "Grimsby Town_vs_Oldham Athletic",
+    "Colchester United_vs_Crawley Town",
+    "Crewe Alexandra_vs_Tranmere Rovers",
+    "Gillingham_vs_Barnet",
+    "Newport County_vs_Shrewsbury Town",
+    "Northampton Town_vs_Cheltenham Town",
+    "Port Vale_vs_Bristol Rovers",
+    "Rochdale_vs_Salford City",
+    "Swindon Town_vs_Exeter City",
+    "York City_vs_Fleetwood Town"
   ],
-  "target_rank": 14,
+  "target_rank": 13,
   "daily_summary_sent": false
 }
