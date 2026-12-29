@@ -2,11 +2,12 @@
   "date": "2026-12-29",
   "active_matches": {
     "Colchester United_vs_Crawley Town": {
-      "score": "1-0",
-      "h_goals": 1,
+      "score": "2-0",
+      "h_goals": 2,
       "a_goals": 0,
       "scorers": [
         "B. Perry (35')",
+        "J. Payne (55')",
         "C. Wickham (41')"
       ]
     },
@@ -19,11 +20,12 @@
       ]
     },
     "Gillingham_vs_Barnet": {
-      "score": "2-1",
-      "h_goals": 2,
+      "score": "3-1",
+      "h_goals": 3,
       "a_goals": 1,
       "scorers": [
         "W. Goodwin (9')",
+        "W. Goodwin (58')",
         "C. McManus (27')",
         "C. Lakin (1')"
       ]
@@ -41,7 +43,9 @@
       "score": "0-0",
       "h_goals": 0,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "S. McWilliams (57')"
+      ]
     },
     "Port Vale_vs_Bristol Rovers": {
       "score": "0-0",
@@ -88,11 +92,12 @@
       "scorers": []
     },
     "York City_vs_Fleetwood Town": {
-      "score": "1-1",
-      "h_goals": 1,
+      "score": "2-1",
+      "h_goals": 2,
       "a_goals": 1,
       "scorers": [
         "J. Stones (2')",
+        "J. Stones (52')",
         "D. Andrew (47')"
       ]
     }
