@@ -62,13 +62,15 @@
       ]
     },
     "Accrington Stanley_vs_Rotherham United": {
-      "score": "3-0",
+      "score": "3-2",
       "h_goals": 3,
-      "a_goals": 0,
+      "a_goals": 2,
       "scorers": [
         "T. Walton (25')",
         "J. Woods (41')",
-        "J. Anderson (50')"
+        "J. Anderson (50')",
+        "K. Lolos (70')",
+        "S. Aljofree (72')"
       ]
     },
     "Newport County_vs_Shrewsbury Town": {
@@ -86,10 +88,12 @@
       ]
     },
     "Swindon Town_vs_Exeter City": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "E. Sutherland (68')"
+      ]
     },
     "York City_vs_Fleetwood Town": {
       "score": "2-2",
@@ -104,6 +108,6 @@
     }
   },
   "finished": [],
-  "target_rank": 13,
+  "target_rank": 14,
   "daily_summary_sent": false
 }
