@@ -17,8 +17,8 @@
       ]
     },
     "Grimsby Town_vs_Tranmere Rovers": {
-      "score": "0-2",
-      "h_goals": 0,
+      "score": "1-2",
+      "h_goals": 1,
       "a_goals": 2,
       "scorers": [
         "I. Morgan (40')",
@@ -39,7 +39,8 @@
       "h_goals": 0,
       "a_goals": 1,
       "scorers": [
-        "K. Wilson (OG) (35')"
+        "K. Wilson (OG) (35')",
+        "L. Bonis (45')"
       ]
     },
     "Walsall_vs_Cheltenham Town": {
@@ -51,10 +52,12 @@
       ]
     },
     "Newport County_vs_Barnet": {
-      "score": "0-0",
-      "h_goals": 0,
+      "score": "1-0",
+      "h_goals": 1,
       "a_goals": 0,
-      "scorers": []
+      "scorers": [
+        "M. Dibley-Dias (43')"
+      ]
     },
     "York City_vs_Salford City": {
       "score": "1-0",
@@ -66,6 +69,6 @@
     }
   },
   "finished": [],
-  "target_rank": 14,
+  "target_rank": 11,
   "daily_summary_sent": false
 }
