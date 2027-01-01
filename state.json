@@ -14,16 +14,20 @@
       "scorers": []
     },
     "Grimsby Town_vs_Tranmere Rovers": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "B. Faulkner (13')"
+      ]
     },
     "Port Vale_vs_Fleetwood Town": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "R. Coughlan (11')"
+      ]
     },
     "Rochdale_vs_Chesterfield": {
       "score": "0-0",
