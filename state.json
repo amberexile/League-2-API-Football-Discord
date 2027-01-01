@@ -1,20 +1,44 @@
 {
-  "date": "2026-12-29",
-  "active_matches": {},
-  "finished": [
-    "Grimsby Town_vs_Oldham Athletic",
-    "Colchester United_vs_Crawley Town",
-    "Crewe Alexandra_vs_Tranmere Rovers",
-    "Gillingham_vs_Barnet",
-    "Newport County_vs_Shrewsbury Town",
-    "Northampton Town_vs_Cheltenham Town",
-    "Port Vale_vs_Bristol Rovers",
-    "Rochdale_vs_Salford City",
-    "Swindon Town_vs_Exeter City",
-    "York City_vs_Fleetwood Town",
-    "Accrington Stanley_vs_Rotherham United",
-    "Walsall_vs_Chesterfield"
-  ],
+  "date": "2027-01-01",
+  "active_matches": {
+    "Accrington Stanley_vs_Shrewsbury Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Crewe Alexandra_vs_Oldham Athletic": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Grimsby Town_vs_Tranmere Rovers": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Port Vale_vs_Fleetwood Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Rochdale_vs_Chesterfield": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "Walsall_vs_Cheltenham Town": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    }
+  },
+  "finished": [],
   "target_rank": 13,
-  "daily_summary_sent": true
+  "daily_summary_sent": false
 }
