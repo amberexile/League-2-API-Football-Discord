@@ -18,11 +18,13 @@
       ]
     },
     "Grimsby Town_vs_Tranmere Rovers": {
-      "score": "1-2",
-      "h_goals": 1,
+      "score": "2-2",
+      "h_goals": 2,
       "a_goals": 2,
       "scorers": [
         "I. Morgan (40')",
+        "G. Turi (86')",
+        "A. Cook (90')",
         "B. Faulkner (13')",
         "C. Whitaker (32')"
       ]
@@ -35,21 +37,13 @@
         "R. Coughlan (11')"
       ]
     },
-    "Rochdale_vs_Chesterfield": {
-      "score": "0-2",
-      "h_goals": 0,
-      "a_goals": 2,
-      "scorers": [
-        "K. Wilson (OG) (35')",
-        "L. Bonis (44')"
-      ]
-    },
     "Walsall_vs_Cheltenham Town": {
-      "score": "2-2",
-      "h_goals": 2,
+      "score": "3-2",
+      "h_goals": 3,
       "a_goals": 2,
       "scorers": [
         "R. Smith (67')",
+        "R. Smith (90'+2)",
         "A. Pressley (77')",
         "J. Evans (8')",
         "C. McCann (45'+1)"
@@ -75,7 +69,9 @@
       ]
     }
   },
-  "finished": [],
+  "finished": [
+    "Rochdale_vs_Chesterfield"
+  ],
   "target_rank": 10,
   "daily_summary_sent": false
 }
