@@ -8,10 +8,12 @@
       "scorers": []
     },
     "Crewe Alexandra_vs_Oldham Athletic": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "M. Fondop (31')"
+      ]
     },
     "Grimsby Town_vs_Tranmere Rovers": {
       "score": "0-1",
