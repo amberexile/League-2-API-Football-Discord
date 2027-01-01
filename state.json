@@ -1,77 +1,16 @@
 {
   "date": "2027-01-01",
-  "active_matches": {
-    "Accrington Stanley_vs_Shrewsbury Town": {
-      "score": "0-0",
-      "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
-    },
-    "Crewe Alexandra_vs_Oldham Athletic": {
-      "score": "1-2",
-      "h_goals": 1,
-      "a_goals": 2,
-      "scorers": [
-        "J. Gibson (53')",
-        "M. Fondop (31')",
-        "C. Kavanagh (pen) (39')"
-      ]
-    },
-    "Grimsby Town_vs_Tranmere Rovers": {
-      "score": "2-2",
-      "h_goals": 2,
-      "a_goals": 2,
-      "scorers": [
-        "I. Morgan (40')",
-        "G. Turi (86')",
-        "A. Cook (90')",
-        "B. Faulkner (13')",
-        "C. Whitaker (32')"
-      ]
-    },
-    "Port Vale_vs_Fleetwood Town": {
-      "score": "0-1",
-      "h_goals": 0,
-      "a_goals": 1,
-      "scorers": [
-        "R. Coughlan (11')"
-      ]
-    },
-    "Walsall_vs_Cheltenham Town": {
-      "score": "3-2",
-      "h_goals": 3,
-      "a_goals": 2,
-      "scorers": [
-        "R. Smith (67')",
-        "R. Smith (90'+2)",
-        "A. Pressley (77')",
-        "J. Evans (8')",
-        "C. McCann (45'+1)"
-      ]
-    },
-    "Newport County_vs_Barnet": {
-      "score": "2-0",
-      "h_goals": 2,
-      "a_goals": 0,
-      "scorers": [
-        "M. Dibley-Dias (43')",
-        "Y. Bamba (pen) (48')"
-      ]
-    },
-    "York City_vs_Salford City": {
-      "score": "1-2",
-      "h_goals": 1,
-      "a_goals": 2,
-      "scorers": [
-        "H. Boyes (2')",
-        "B. Wiredu (53')",
-        "M. Langstaff (77')"
-      ]
-    }
-  },
+  "active_matches": {},
   "finished": [
-    "Rochdale_vs_Chesterfield"
+    "Rochdale_vs_Chesterfield",
+    "Accrington Stanley_vs_Shrewsbury Town",
+    "Crewe Alexandra_vs_Oldham Athletic",
+    "Grimsby Town_vs_Tranmere Rovers",
+    "Newport County_vs_Barnet",
+    "Port Vale_vs_Fleetwood Town",
+    "Walsall_vs_Cheltenham Town",
+    "York City_vs_Salford City"
   ],
   "target_rank": 10,
-  "daily_summary_sent": false
+  "daily_summary_sent": true
 }
