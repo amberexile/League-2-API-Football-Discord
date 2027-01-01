@@ -8,10 +8,11 @@
       "scorers": []
     },
     "Crewe Alexandra_vs_Oldham Athletic": {
-      "score": "0-2",
-      "h_goals": 0,
+      "score": "1-2",
+      "h_goals": 1,
       "a_goals": 2,
       "scorers": [
+        "J. Gibson (53')",
         "M. Fondop (31')",
         "C. Kavanagh (pen) (39')"
       ]
@@ -62,15 +63,16 @@
       ]
     },
     "York City_vs_Salford City": {
-      "score": "1-0",
+      "score": "1-1",
       "h_goals": 1,
-      "a_goals": 0,
+      "a_goals": 1,
       "scorers": [
-        "H. Boyes (2')"
+        "H. Boyes (2')",
+        "B. Wiredu (53')"
       ]
     }
   },
   "finished": [],
-  "target_rank": 11,
+  "target_rank": 10,
   "daily_summary_sent": false
 }
