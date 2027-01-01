@@ -45,11 +45,12 @@
       ]
     },
     "Walsall_vs_Cheltenham Town": {
-      "score": "1-2",
-      "h_goals": 1,
+      "score": "2-2",
+      "h_goals": 2,
       "a_goals": 2,
       "scorers": [
         "R. Smith (67')",
+        "A. Pressley (77')",
         "J. Evans (8')",
         "C. McCann (45'+1)"
       ]
@@ -64,12 +65,13 @@
       ]
     },
     "York City_vs_Salford City": {
-      "score": "1-1",
+      "score": "1-2",
       "h_goals": 1,
-      "a_goals": 1,
+      "a_goals": 2,
       "scorers": [
         "H. Boyes (2')",
-        "B. Wiredu (53')"
+        "B. Wiredu (53')",
+        "M. Langstaff (77')"
       ]
     }
   },
