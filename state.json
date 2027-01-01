@@ -36,6 +36,20 @@
       "h_goals": 0,
       "a_goals": 0,
       "scorers": []
+    },
+    "Newport County_vs_Barnet": {
+      "score": "0-0",
+      "h_goals": 0,
+      "a_goals": 0,
+      "scorers": []
+    },
+    "York City_vs_Salford City": {
+      "score": "1-0",
+      "h_goals": 1,
+      "a_goals": 0,
+      "scorers": [
+        "H. Boyes (2')"
+      ]
     }
   },
   "finished": [],
