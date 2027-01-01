@@ -32,10 +32,12 @@
       "scorers": []
     },
     "Walsall_vs_Cheltenham Town": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "J. Evans (8')"
+      ]
     },
     "Newport County_vs_Barnet": {
       "score": "0-0",
@@ -53,6 +55,6 @@
     }
   },
   "finished": [],
-  "target_rank": 13,
+  "target_rank": 14,
   "daily_summary_sent": false
 }
