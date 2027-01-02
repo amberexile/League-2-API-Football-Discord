@@ -1,16 +1,10 @@
 {
   "date": "2027-01-02",
-  "active_matches": {
-    "Northampton Town_vs_Bristol Rovers": {
-      "score": "0-0",
-      "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
-    }
-  },
+  "active_matches": {},
   "finished": [
-    "Gillingham_vs_Exeter City"
+    "Gillingham_vs_Exeter City",
+    "Northampton Town_vs_Bristol Rovers"
   ],
   "target_rank": 11,
-  "daily_summary_sent": false
+  "daily_summary_sent": true
 }
