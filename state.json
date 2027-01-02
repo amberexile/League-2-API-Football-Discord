@@ -2,10 +2,12 @@
   "date": "2027-01-02",
   "active_matches": {
     "Gillingham_vs_Exeter City": {
-      "score": "0-0",
+      "score": "0-1",
       "h_goals": 0,
-      "a_goals": 0,
-      "scorers": []
+      "a_goals": 1,
+      "scorers": [
+        "T. Perry (81')"
+      ]
     },
     "Northampton Town_vs_Bristol Rovers": {
       "score": "0-0",
